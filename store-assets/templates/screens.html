@@ -162,11 +162,11 @@
 <script>
 const LOGO = "../../public/logo.png";
 const P = new URLSearchParams(location.search);
-const kind = P.get("kind") || "phone";   // phone | tablet7 | tablet10 | tv | feature | tvbanner
+const kind = P.get("kind") || "phone";   // phone | tablet7 | tablet10 | fold43 | fold11 | fold1016 | tv | feature | tvbanner
 const shot = P.get("shot") || "1";
 
-const BASE = { phone: [360, 640], tablet7: [600, 960], tablet10: [800, 1280], tv: [960, 540], feature: [1024, 500], tvbanner: [640, 360] };
-const OUT  = { phone: [1080, 1920], tablet7: [1200, 1920], tablet10: [1600, 2560], tv: [1920, 1080], feature: [1024, 500], tvbanner: [1280, 720] };
+const BASE = { phone: [360, 640], tablet7: [600, 960], tablet10: [800, 1280], fold43: [800, 600], fold11: [600, 600], fold1016: [500, 800], tv: [960, 540], feature: [1024, 500], tvbanner: [640, 360] };
+const OUT  = { phone: [1080, 1920], tablet7: [1200, 1920], tablet10: [1600, 2560], fold43: [1600, 1200], fold11: [1800, 1800], fold1016: [1000, 1600], tv: [1920, 1080], feature: [1024, 500], tvbanner: [1280, 720] };
 
 // Fictional titles and art only: real posters/logos can trigger Play IP rejections.
 const SHOWS = [
@@ -190,13 +190,13 @@ const card = (s, o = {}) => `
 
 const status = () => `<div class="status"><span>9:41</span><span>●●● ᯤ ▮</span></div>`;
 const header = () => `
-  <div class="hdr"><div class="row"><div class="brand"><img src="${LOGO}"/>TV Time Tracker</div>
+  <div class="hdr"><div class="row"><div class="brand"><img src="${LOGO}"/>TTT</div>
   <div class="icons"><div class="dot">✨</div><div class="dot">💬</div><div class="dot me">K</div></div></div>
   <div class="search">🔍 Search TV shows and movies...</div></div>`;
 const bnav = (on) => `<div class="bnav">${[["📺","Shows"],["🎬","Movies"],["🗓️","Upcoming"],["✨","Explore"],["👤","Profile"]]
   .map(([i, l]) => `<div class="${l === on ? "on" : ""}"><i>${i}</i>${l}</div>`).join("")}</div>`;
 
-const notif = (h, b) => `<div class="notif"><img src="${LOGO}"/><div style="flex:1"><div class="t"><span>TV Time Tracker</span><span>now</span></div>
+const notif = (h, b) => `<div class="notif"><img src="${LOGO}"/><div style="flex:1"><div class="t"><span>TTT</span><span>now</span></div>
   <div class="h">${h}</div><div class="b">${b}</div></div></div>`;
 
 const SCREENS = {
@@ -221,8 +221,8 @@ const SCREENS = {
 
   import: () => `${status()}${header()}<div class="body">
       <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:13px">📥 Import Watch History</div><span class="pill">🔥 Hot</span></div>
-        <div class="sub" style="margin-top:4px">Upload your TV Time data export</div>
-        <div class="drop" style="margin-top:12px">📦<b>tvtime-export.zip</b>Drop your file here or tap to browse</div>
+        <div class="sub" style="margin-top:4px">Upload your watch history export</div>
+        <div class="drop" style="margin-top:12px">📦<b>watch-history-export.zip</b>Drop your file here or tap to browse</div>
         <div style="margin-top:14px;text-align:center;color:var(--y);font-weight:800;font-size:12px">Resolving titles via TMDB…</div>
         <div class="bar"><span style="width:78%"></span></div><div class="sub" style="text-align:center;margin-top:6px">412 / 528</div>
       </div>
@@ -239,7 +239,7 @@ const SCREENS = {
       </div></div>${bnav("Shows")}`,
 
   ai: () => `${status()}${header()}<div class="body">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div class="section" style="font-size:16px">TV Time Suggestions</div><span class="pill">✨ AI</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="section" style="font-size:16px">TTT Suggestions</div><span class="pill">✨ AI</span></div>
       <div class="prompt">cozy mystery shows to binge this weekend</div>
       <div style="display:flex;gap:8px"><div class="pill" style="padding:9px 12px">✨ Suggest me something</div><div class="btn" style="flex:1">Get Suggestions</div></div>
       <div class="section">Suggestions for “cozy mystery”</div>
@@ -249,7 +249,7 @@ const SCREENS = {
   profile: () => `${status()}<div style="height:86px;background:${SHOWS[0].g};position:relative"><div style="position:absolute;inset:0;background:linear-gradient(0deg,#141414,rgba(20,20,20,.1))"></div></div>
     <div class="body" style="margin-top:-36px;position:relative">
       <div style="display:flex;align-items:flex-end;gap:10px"><div class="dot me" style="width:56px;height:56px;font-size:22px;border:4px solid #141414">K</div><div style="font-weight:900;font-size:17px;padding-bottom:6px">Kashi</div></div>
-      <div class="stats"><div><div class="l">📺 TV time</div><div class="v">2<span class="u"> MO </span>14<span class="u"> D</span></div></div><div><div class="l">📋 Episodes</div><div class="v">3,482</div></div><div><div class="l">🎬 Movie time</div><div class="v">17<span class="u"> D</span></div></div><div><div class="l">🎥 Movies</div><div class="v">214</div></div></div>
+      <div class="stats"><div><div class="l">📺 Show time</div><div class="v">2<span class="u"> MO </span>14<span class="u"> D</span></div></div><div><div class="l">📋 Episodes</div><div class="v">3,482</div></div><div><div class="l">🎬 Movie time</div><div class="v">17<span class="u"> D</span></div></div><div><div class="l">🎥 Movies</div><div class="v">214</div></div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div class="panel" style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">🔥</span><div><div class="l" style="font-size:9px;color:var(--muted)">WATCH STREAK</div><div style="font-weight:900;font-size:17px">27 days</div></div></div>
         <div class="recap" style="padding:10px"><div><div style="font-size:9px;color:#e8e2c6">YOUR 2026</div><div style="font-weight:900;font-size:13px">612 eps</div></div><div class="btn" style="padding:6px 10px;font-size:10px">Share</div></div>
@@ -271,7 +271,7 @@ const CAPTIONS = {
   dashboard: ["Track", "Your <em>next episode</em>,<br/>always ready", "One tap to mark watched. Undo if you slip."],
   alerts: ["Never miss a drop", "Get alerted the day<br/><em>new episodes</em> air", "Push and email alerts for every show you track."],
   calendar: ["Upcoming", "Everything airing<br/><em>this week</em>", "A calendar of new episodes across all your shows."],
-  import: ["Moving from TV Time?", "Bring your <em>whole history</em><br/>in minutes", "Import your TV Time export — episodes, movies, ratings & badges."],
+  import: ["Import your history", "Bring your <em>whole history</em><br/>in minutes", "Import a watch history export — episodes, movies, ratings & badges."],
   watch: ["Where to watch", "Find any show on<br/><em>your services</em>", "Streaming, rent and buy options for your country."],
   ai: ["Discover", "AI picks for<br/><em>your mood</em>", "Ask for a vibe or let us suggest from what you love."],
   profile: ["Your stats", "Streaks, badges &<br/>your <em>year in TV</em>", "See your watch time and share your recap."],
@@ -287,7 +287,7 @@ function deviceShot(device) {
     <div class="${device}">${device === "phone" ? '<div class="notch"></div>' : ""}<div class="screen">${device === "phone" ? SCREENS[key]() : `<div class="ui" style="--tz:${kind === "tablet10" ? 1.45 : 1.2}">${SCREENS[key]()}</div>`}</div></div></div>`;
 }
 
-const TV_TOP = (on) => `<div class="top"><div class="brand"><img src="${LOGO}"/>TV Time Tracker</div><div class="nav">${["Shows", "Movies", "Upcoming", "Explore", "Profile"].map((n) => `<span class="${n === on ? "on" : ""}">${n}</span>`).join("")}</div></div>`;
+const TV_TOP = (on) => `<div class="top"><div class="brand"><img src="${LOGO}"/>TTT</div><div class="nav">${["Shows", "Movies", "Upcoming", "Explore", "Profile"].map((n) => `<span class="${n === on ? "on" : ""}">${n}</span>`).join("")}</div></div>`;
 const TV_HINT = `<div class="hint"><span><b>◀ ▶ ▲ ▼</b>Navigate</span><span><b>OK</b>Select</span><span><b>⟲</b>Back</span></div>`;
 const TV = {
   1: () => `<div class="tv" style="position:relative">${TV_TOP("Shows")}<div class="content"><div class="section" style="font-size:16px">Continue watching</div>
@@ -307,13 +307,13 @@ const TV = {
 };
 
 function feature() {
-  return `<div class="fg"><div class="copy"><div class="b"><img src="${LOGO}"/>TV Time Tracker</div>
-    <h1>Track every episode.<br/><em>Never miss</em> a new one.</h1><p>Alerts · Calendar · TV Time import · Where to watch</p></div>
+  return `<div class="fg"><div class="copy"><div class="b"><img src="${LOGO}"/>TTT</div>
+    <h1>Track every episode.<br/><em>Never miss</em> a new one.</h1><p>Alerts · Calendar · Data import · Where to watch</p></div>
     <div class="stack">${card(SHOWS[0], { checked: true })}${card(SHOWS[1])}${card(SHOWS[3])}</div></div>`;
 }
 function tvbanner() {
   return `<div style="width:640px;height:360px;display:flex;align-items:center;gap:26px;padding:0 48px;background:radial-gradient(90% 120% at 90% 50%,#4a3a04,#141414 60%)">
-    <img src="${LOGO}" style="width:150px;height:150px;border-radius:28px"/><div><div style="font-weight:900;font-size:44px;line-height:1">TV Time<br/>Tracker</div>
+    <img src="${LOGO}" style="width:150px;height:150px;border-radius:28px"/><div><div style="font-weight:900;font-size:44px;line-height:1">TTT<br/>Episode Tracker</div>
     <div style="color:var(--y);font-weight:800;font-size:15px;margin-top:12px;letter-spacing:.08em">TRACK · DISCOVER · NEVER MISS</div></div></div>`;
 }
 
@@ -333,7 +333,7 @@ root.innerHTML =
   kind === "feature" ? feature() :
   kind === "tvbanner" ? tvbanner() :
   kind === "tv" ? TV[shot]() :
-  deviceShot(kind === "phone" ? "phone" : "tablet");
+  deviceShot(kind === "phone" || kind === "fold1016" ? "phone" : "tablet");
 document.title = "ready";
 </script>
 </body>

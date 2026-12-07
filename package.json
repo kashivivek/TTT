@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "setup": "sh scripts/setup.sh",
+    "doctor": "sh scripts/setup.sh --check",
+    "secrets:backup": "sh scripts/secrets.sh backup",
+    "secrets:restore": "sh scripts/secrets.sh restore",
     "dev:lan": "next dev -H 0.0.0.0",
     "build": "node scripts/build-app-bundle.mjs --publish && next build",
     "build:web": "next build",

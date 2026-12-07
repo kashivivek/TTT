@@ -3,9 +3,10 @@
 A free, independent TV & movie tracker (a TV Time alternative) at **https://tvtime.online**.
 One Next.js codebase powers the **website**, the **Android app** (phones + Android TV) and the **iOS app**.
 
+- [For agents (read first)](#for-agents-read-first)
 - [Features](#features)
 - [Tech stack & architecture](#tech-stack--architecture)
-- [Local development](#local-development)
+- [New machine setup](#new-machine-setup)
 - [Environment variables](#environment-variables)
 - [Database (Supabase)](#database-supabase)
 - [How progress tracking works](#how-progress-tracking-works)
@@ -19,6 +20,20 @@ One Next.js codebase powers the **website**, the **Android app** (phones + Andro
 - [Gotchas](#gotchas)
 
 ---
+
+## For agents (read first)
+
+Any AI agent (Claude Code, Copilot, …) or new contributor should start here:
+
+1. **Setup / health:** run `npm run doctor`. It tells you what's missing on this machine without changing anything. See [New machine setup](#new-machine-setup).
+2. **What to work on:** [ROADMAP.md](ROADMAP.md) (pick items by ID). Bigger items have a detailed plan in [`docs/`](docs/) (e.g. [docs/social-autopost-plan.md](docs/social-autopost-plan.md) for R18).
+3. **Before changing code:** read [Gotchas](#gotchas) and [Security model](#security-model). Validate with `npx tsc --noEmit` and `npx next build`.
+4. **Hard rules:**
+   - **Branding is "TTT".** Never use "TV Time" in store listings, store images, social posts or new UI copy (Google Play rejected the app for impersonation). Inside the app, keep any mention factual and minimal (e.g. the import screen describing the file to upload).
+   - Never commit or print secrets; never put real values in `.env.local.example`.
+   - Commit as `kashivivek@gmail.com`; install packages from the public npm registry (see Gotchas).
+   - New tables → RLS + policies in a migration under `supabase/migrations/`, and list it in [Database](#database-supabase).
+   - Keep this README current: when you add a feature, env var, script, cron or migration, update the matching section in the same change.
 
 ## Features
 
@@ -75,18 +90,54 @@ supabase/migrations/     SQL to run in the Supabase SQL editor (in order)
 android/ ios/            Capacitor native projects (committed)
 mobile-shell/            old remote-mode app folder (unused since 1.2)
 assets/                  source logo for app icons/splash (@capacitor/assets)
-scripts/                 build-app-bundle.mjs, android-dev/tv/keystore helpers
+scripts/                 setup.sh (npm run setup/doctor), secrets.sh (backup/restore), build-app-bundle.mjs, android-dev/tv/keystore helpers
+docs/                    detailed plans for larger roadmap items
 ```
 
-## Local development
+## New machine setup
+
+Goal: a fresh Mac goes from clone to running in a few minutes, with no tribal knowledge.
 
 ```bash
-npm install
-cp .env.local.example .env.local   # fill in values (never commit .env.local)
+# 1. Prerequisites (one time): Node 22 (see .nvmrc), git. Android builds also need Android Studio.
+git clone https://github.com/kashivivek/TTT.git && cd TTT
+git config user.email kashivivek@gmail.com
+
+# 2. Restore secrets from your encrypted backup (see "Secrets backup" below)
+npm run secrets:restore -- ~/path/to/TTT-secrets-YYYYMMDD.tar.enc
+
+# 3. Install + check everything (re-runnable)
+npm run setup
+
+# 4. Run
 npm run dev                        # http://localhost:3000
-npx tsc --noEmit                   # type-check
-npx next build                     # production build check
 ```
+
+No backup? `npm run setup` creates `.env.local` from the example. Fill it in from **Vercel → Project → Settings → Environment Variables** (see [Environment variables](#environment-variables)). Sensitive values can't be read back from Vercel. Get them again from each provider's dashboard (Supabase, TMDB, Groq, Resend, Firebase).
+
+| Command | What it does |
+|---|---|
+| `npm run setup` | Checks tools, runs `npm ci` from the public registry, creates `.env.local` if missing, checks required keys and native secret files, type-checks. Never prints secret values. |
+| `npm run doctor` | Same checks, but installs nothing. Use it whenever something feels off. |
+| `npm run secrets:backup` | Encrypts all git-ignored secrets into `~/TTT-secrets-YYYYMMDD.tar.enc` (asks for a passphrase). |
+| `npm run secrets:restore -- <file>` | Decrypts the backup back into the repo. |
+| `npx tsc --noEmit` / `npx next build` | Type-check / production build check. |
+
+On corporate VPN the network checks (npm registry, TMDB, Gradle) show as warnings, and `npm run setup` skips the install instead of failing halfway. Everything else still runs. Re-run off VPN to install.
+
+### Secrets backup
+
+These files are **not in git** and are needed to build or ship:
+
+| File | Needed for | Source of truth if the backup is lost |
+|---|---|---|
+| `.env.local` | running the site locally | Vercel env vars + provider dashboards |
+| `android/app/google-services.json` | Android push | Firebase → Project settings → Android app → download |
+| `android/upload-keystore.jks` + `android/keystore.properties` | signing Play Store releases | **None.** Losing it means a Play Console upload-key reset (support request, takes days). Back it up. |
+
+Run `npm run secrets:backup` after any of these change. Store the `.tar.enc` off the laptop (personal cloud drive) and the passphrase in a password manager. Never put either in the repo.
+
+Production config lives in hosted services, not on any machine: Vercel (env vars, cron, domain), Supabase (DB, auth providers), Firebase, Play Console. A new machine needs nothing else.
 
 ## Environment variables
 
@@ -336,6 +387,9 @@ Ready-to-upload Play Console images live in `store-assets/play/` (made-up show t
 | Phone screenshots | `phone/01…08` | 1080×1920 |
 | 7-inch tablet screenshots | `tablet-7in/01…08` | 1200×1920 |
 | 10-inch tablet screenshots | `tablet-10in/01…08` | 1600×2560 |
+| Foldable unfolded 4:3 (required) | `foldable/unfolded-4x3/01…08` | 1600×1200 |
+| Foldable unfolded 1:1 (required) | `foldable/unfolded-1x1/01…08` | 1800×1800 |
+| Foldable folded 10:16 (required) | `foldable/folded-10x16/01…08` | 1000×1600 |
 | Android TV screenshots | `tv/01…04` | 1920×1080 |
 | Android TV banner | `tv/tv-banner-1280x720.png` | 1280×720 (also used in-app as `res/drawable-xhdpi/tv_banner.png`) |
 

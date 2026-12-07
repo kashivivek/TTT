@@ -9,7 +9,7 @@ OUT="$ROOT/play"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 [ -x "$CHROME" ] || CHROME="/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
 
-rm -rf "$OUT" && mkdir -p "$OUT/phone" "$OUT/tablet-7in" "$OUT/tablet-10in" "$OUT/tv"
+rm -rf "$OUT" && mkdir -p "$OUT/phone" "$OUT/tablet-7in" "$OUT/tablet-10in" "$OUT/foldable/unfolded-4x3" "$OUT/foldable/unfolded-1x1" "$OUT/foldable/folded-10x16" "$OUT/tv"
 
 # shot <kind> <shot> <cssW> <cssH> <scale> <out.png>
 shot() {
@@ -29,6 +29,9 @@ for name in $NAMES; do
   shot phone "$i" 360 640 3 "$OUT/phone/$name.png" && to_jpg "$OUT/phone/$name.png"
   shot tablet7 "$i" 600 960 2 "$OUT/tablet-7in/$name.png" && to_jpg "$OUT/tablet-7in/$name.png"
   shot tablet10 "$i" 800 1280 2 "$OUT/tablet-10in/$name.png" && to_jpg "$OUT/tablet-10in/$name.png"
+  shot fold43 "$i" 800 600 2 "$OUT/foldable/unfolded-4x3/$name.png" && to_jpg "$OUT/foldable/unfolded-4x3/$name.png"
+  shot fold11 "$i" 600 600 3 "$OUT/foldable/unfolded-1x1/$name.png" && to_jpg "$OUT/foldable/unfolded-1x1/$name.png"
+  shot fold1016 "$i" 500 800 2 "$OUT/foldable/folded-10x16/$name.png" && to_jpg "$OUT/foldable/folded-10x16/$name.png"
   i=$((i + 1))
 done
 

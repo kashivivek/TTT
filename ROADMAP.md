@@ -22,6 +22,7 @@ Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and 
 | R8 | **"Share your week" card** + promote the year-in-TV recap in December | Free word-of-mouth from happy users | M | Todo |
 | R9 | **Invite friends / see what friends watch** | Social = retention + invites | L | Todo |
 | R10 | **Play listing refresh**: screenshots lead with streaming deep links, Google TV row, reminders; new short description | Store conversion | S | Todo |
+| R18 | **Daily social auto-post** (Instagram, Threads, Bluesky): generated from TMDB + aggregates + Groq. Plan: [docs/social-autopost-plan.md](docs/social-autopost-plan.md) | Followers → sign-ups without daily manual work | L | Todo |
 
 ## Later: SEO (slow, compounding, also helps AdSense)
 
