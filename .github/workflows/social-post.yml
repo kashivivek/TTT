@@ -1,0 +1,36 @@
+# Triggers the social post job at the best slot for each audience (UTC).
+# India 14:30 UTC = 8:00pm IST (9:30am ET). US 23:30 UTC = 6:30pm ET (3:30pm PT).
+# GitHub may delay scheduled runs by up to ~30 minutes. Needs repo secrets: SITE_URL (https://tvtime.online), CRON_SECRET.
+name: social-post
+on:
+  schedule:
+    - cron: "30 14 * * *"
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Region (IN or US)"
+        required: true
+        default: "IN"
+      format:
+        description: "Optional format override (out-this-week, coming-next-week, just-dropped, trending-now)"
+        required: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the job
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_REGION: ${{ github.event.inputs.region }}
+          INPUT_FORMAT: ${{ github.event.inputs.format }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then REGION="$INPUT_REGION"; else
+            if [ "$SCHEDULE" = "30 14 * * *" ]; then REGION=IN; else REGION=US; fi
+          fi
+          URL="$SITE_URL/api/cron/social-post?region=$REGION"
+          [ -n "$INPUT_FORMAT" ] && URL="$URL&format=$INPUT_FORMAT"
+          curl --fail-with-body -sS -m 90 -H "Authorization: Bearer $CRON_SECRET" "$URL"
