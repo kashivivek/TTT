@@ -35,16 +35,22 @@ export async function publishPost(admin: SupabaseClient, id: string): Promise<So
   const row = claimed as SocialPostRow;
   const images = await slideUrls(row.payload);
   const platforms: Publisher[] = [instagram, facebook].filter((p) => p.enabled());
-  const results: SocialPostRow["results"] = {};
+  // Keep earlier successes so a retry never posts twice to the same platform.
+  const results: SocialPostRow["results"] = { ...(row.results || {}) };
 
-  for (const platform of platforms) {
-    try {
-      const r = await platform.publish({ caption: fullCaption(row, platform.id), imageUrls: images });
-      results[platform.id] = { id: r.id, url: r.url };
-    } catch (e) {
-      results[platform.id] = { error: e instanceof Error ? e.message : String(e) };
-    }
-  }
+  // Platforms run in parallel (Vercel's 60s limit). Each success is saved at once in case the function is cut off.
+  await Promise.all(
+    platforms.map(async (platform) => {
+      if (results[platform.id]?.id) return;
+      try {
+        const r = await platform.publish({ caption: fullCaption(row, platform.id), imageUrls: images });
+        results[platform.id] = { id: r.id, url: r.url };
+      } catch (e) {
+        results[platform.id] = { error: e instanceof Error ? e.message : String(e) };
+      }
+      await admin.from("social_posts").update({ results }).eq("id", id);
+    })
+  );
 
   const anyOk = Object.values(results).some((r) => r.id);
   const { data } = await admin

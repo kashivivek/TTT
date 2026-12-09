@@ -105,8 +105,20 @@ export async function GET(request: NextRequest) {
   for (const region of regions) {
     try {
       if (!dry) {
-        const { data: existing } = await admin.from("social_posts").select("id").eq("post_date", today).eq("region", region).maybeSingle();
-        if (existing) { out.push({ region, skipped: "already exists" }); continue; }
+        const { data: existing } = await admin.from("social_posts").select("*").eq("post_date", today).eq("region", region).maybeSingle();
+        if (existing) {
+          // Auto mode: retry a failed post, or one stuck in "approved" (function was cut off mid-publish). Platforms that already posted are skipped.
+          const stuck = existing.status === "approved" && Date.now() - Date.parse(existing.created_at) > 5 * 60_000;
+          if (auto && (existing.status === "failed" || stuck)) {
+            if (stuck) await admin.from("social_posts").update({ status: "failed" }).eq("id", existing.id).eq("status", "approved");
+            const done = await publishPost(admin, existing.id);
+            out.push({ region, retried: true, status: done?.status, results: done?.results });
+            await emailOutcome(region, existing.format, { row: done, images: await slideUrls(existing.payload) });
+          } else {
+            out.push({ region, skipped: `already exists (${existing.status})` });
+          }
+          continue;
+        }
       }
       const payload = await buildRadar(format, region, today, blocked);
       if (!payload) {
