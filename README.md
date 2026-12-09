@@ -152,6 +152,9 @@ Set in **Vercel → Project → Settings → Environment Variables** (Production
 | `TMDB_API_KEY` | yes | server-only |
 | `CRON_SECRET` | yes | **Sensitive.** `openssl rand -hex 32`. Vercel Cron sends it as `Authorization: Bearer …` |
 | `GROQ_API_KEY` (+ `GROQ_MODEL`, `GROQ_API_URL`) | for AI | |
+| `SOCIAL_APPROVE_SECRET` | for social | **Sensitive.** `openssl rand -hex 32`. Signs approve/skip links and slide image URLs |
+| `SOCIAL_MODE`, `SOCIAL_REGIONS` | for social | `approval` (default) or `auto`; regions default `US,IN` |
+| `IG_USER_ID`, `IG_ACCESS_TOKEN`, `FB_PAGE_ID`, `FB_PAGE_ACCESS_TOKEN` | for social | **Sensitive.** Meta Page token (does not expire). Setup: [docs/social-autopost-plan.md](docs/social-autopost-plan.md) |
 | `RESEND_API_KEY` | for email | |
 | `RESEND_FROM` | for user emails | e.g. `TV Time Tracker <alerts@tvtime.online>`; only after the domain is verified in Resend. Without it, digests to users are skipped |
 | `ADMIN_EMAIL` | optional | where feedback/deletion notices go (default kashivivek@gmail.com) |
@@ -171,6 +174,7 @@ Run migrations **in order** in the Supabase SQL editor (when it warns about "RLS
 
 1. `20261003000000_retention_and_security.sql` — run on prod. Removes the old "Allow all access" policy, de-dupes `watch_history`, adds unique/perf indexes, new tables (`profiles`, `comment_reactions`, `comment_reports`, `notification_preferences`, `push_subscriptions`, `account_deletions`), enables RLS everywhere.
 2. `20261004000000_native_push.sql` — run on prod. Adds `push_subscriptions.platform`.
+3. `20261208000000_social_posts.sql` — run on prod. Adds `social_posts` and `social_blocklist` (RLS on, service role only) for the social auto-post.
 
 Schema facts worth remembering:
 
@@ -326,6 +330,14 @@ Notification icon: `android/app/src/main/res/drawable/ic_stat_notify.xml` (white
 - `npm run ios` opens Xcode; runs in the Simulator without an account.
 - Needs: Apple Developer account ($99/yr), signing team in Xcode, APNs key uploaded to Firebase, iOS push wiring (APNs token → FCM), Associated Domains, `APPLE_TEAM_ID`.
 - Risk: App Review guideline 4.2 (web-wrapper apps) — lower now that the UI ships inside the app.
+
+## Social auto-post (Instagram + Facebook)
+
+Roadmap R18, plan in [docs/social-autopost-plan.md](docs/social-autopost-plan.md). Job `/api/cron/social-post?region=IN|US` is triggered by `.github/workflows/social-post.yml` (not Vercel cron, which Hobby limits to 2): India 14:30 UTC (8pm IST), US 23:30 UTC (6:30pm ET). It builds a carousel with real TMDB posters: Mon Out This Week, Thu Coming Next Week, Fri Just Dropped (**Release Radar**), Sun Trending Now (alternates movies/shows weekly). Needs GitHub repo secrets `SITE_URL` and `CRON_SECRET`. Code: `src/lib/social/`; images at `/api/og/social/radar` (signed URLs); approve/skip at `/api/social/approve|skip` (GET shows a confirm button, POST acts).
+- Default `SOCIAL_MODE=approval`: drafts are stored in `social_posts` and emailed (Resend) with Approve/Skip links. `auto` publishes immediately.
+- Test without saving or posting: `curl -H "Authorization: Bearer $CRON_SECRET" "<site>/api/cron/social-post?dry=1&format=out-this-week&region=IN"`.
+- Takedown: insert the title's `tmdb_id` into `social_blocklist` and set the post's `status='removed'`.
+- Run `supabase/migrations/20261208000000_social_posts.sql` before deploying.
 
 ## Android TV
 

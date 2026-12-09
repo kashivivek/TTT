@@ -22,3 +22,16 @@ npm-debug.log*
 
 # vercel
 .vercel
+
+# claude / local
+.claude/settings.local.json
+
+# secrets & android signing
+android/keystore.properties
+*.keystore
+*.jks
+*.aab
+android/app/build/
+android/.gradle/
+android/build/
+node-v*/
