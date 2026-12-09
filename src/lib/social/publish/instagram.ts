@@ -21,12 +21,14 @@ export const instagram: Publisher = {
     if (imageUrls.length === 1) {
       creation = (await graph<{ id: string }>("POST", `/${user}/media`, token, { image_url: imageUrls[0], caption })).id;
     } else {
-      const children: string[] = [];
-      for (const url of imageUrls.slice(0, 10)) {
-        const c = await graph<{ id: string }>("POST", `/${user}/media`, token, { image_url: url, is_carousel_item: "true" });
-        children.push(c.id);
-      }
-      await Promise.all(children.map((c) => waitFinished(c, token)));
+      // In parallel: Instagram fetches every image from our server, which is the slow part (order is preserved).
+      const children = await Promise.all(
+        imageUrls.slice(0, 10).map(async (url) => {
+          const c = await graph<{ id: string }>("POST", `/${user}/media`, token, { image_url: url, is_carousel_item: "true" });
+          await waitFinished(c.id, token);
+          return c.id;
+        })
+      );
       creation = (await graph<{ id: string }>("POST", `/${user}/media`, token, { media_type: "CAROUSEL", children: children.join(","), caption })).id;
     }
     await waitFinished(creation, token);
