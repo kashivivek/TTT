@@ -11,6 +11,42 @@ export const maxDuration = 60;
 
 const FORMATS: RadarFormat[] = ["out-this-week", "coming-next-week", "just-dropped", "trending-now"];
 
+async function sendAdmin(subject: string, html: string) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || "TTT <onboarding@resend.dev>",
+      to: process.env.ADMIN_EMAIL || "kashivivek@gmail.com",
+      subject,
+      html,
+    }),
+  }).catch((e) => console.error("social email failed", e));
+}
+
+/** Auto mode: tell the owner what happened (posted, partly failed, failed or skipped). */
+async function emailOutcome(region: string, format: string, outcome: { row?: SocialPostRow | null; note?: string; images?: string[] }) {
+  const { row, note, images } = outcome;
+  if (!row) {
+    await sendAdmin(`[TTT social] NOT POSTED: ${format} (${region})`, `<p>${escapeHtml(note || "Unknown problem")}</p>`);
+    return;
+  }
+  const entries = Object.entries(row.results);
+  const failed = entries.filter(([, v]) => v.error);
+  const status = row.status === "published" ? (failed.length ? "PARTLY POSTED" : "POSTED") : "FAILED";
+  const lines = entries.length
+    ? entries.map(([k, v]) => `<li><b>${escapeHtml(k)}</b>: ${v.error ? "FAILED - " + escapeHtml(v.error) : `posted ${v.url ? `<a href="${escapeHtml(v.url)}">${escapeHtml(v.url)}</a>` : ""}`}</li>`).join("")
+    : "<li>No platform is configured (check IG_* / FB_* env vars).</li>";
+  await sendAdmin(
+    `[TTT social] ${status}: ${format} (${region})`,
+    `<h3>${status}</h3><ul>${lines}</ul>
+     <pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(row.caption)}</pre>
+     ${(images || []).slice(0, 2).map((u) => `<img src="${u}" width="260" style="margin:4px;border-radius:8px"/>`).join("")}`
+  );
+}
+
 async function emailPreview(row: SocialPostRow, images: string[]) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
@@ -73,7 +109,11 @@ export async function GET(request: NextRequest) {
         if (existing) { out.push({ region, skipped: "already exists" }); continue; }
       }
       const payload = await buildRadar(format, region, today, blocked);
-      if (!payload) { out.push({ region, skipped: "not enough titles" }); continue; }
+      if (!payload) {
+        out.push({ region, skipped: "not enough titles" });
+        if (auto && !dry) await emailOutcome(region, format, { note: "Skipped: TMDB had too few qualifying titles for this format and region today." });
+        continue;
+      }
       const { caption, hashtags } = await writeCaption(payload);
       const images = await slideUrls(payload);
       if (dry) { out.push({ region, payload, caption, hashtags, images }); continue; }
@@ -83,18 +123,25 @@ export async function GET(request: NextRequest) {
         .insert({ post_date: today, region, format, payload, caption, hashtags })
         .select("*")
         .single();
-      if (error || !row) { out.push({ region, error: error?.message }); continue; }
+      if (error || !row) {
+        out.push({ region, error: error?.message });
+        if (auto) await emailOutcome(region, format, { note: `Could not save the draft: ${error?.message || "unknown"} (is the social_posts migration applied?)` });
+        continue;
+      }
 
       if (auto) {
         const done = await publishPost(admin, row.id);
         out.push({ region, status: done?.status, results: done?.results });
+        await emailOutcome(region, format, { row: done, images });
       } else {
         await emailPreview(row as SocialPostRow, images);
         out.push({ region, status: "draft", id: row.id });
       }
     } catch (e) {
       console.error("social-post failed", region, e);
-      out.push({ region, error: e instanceof Error ? e.message : String(e) });
+      const msg = e instanceof Error ? e.message : String(e);
+      out.push({ region, error: msg });
+      if (auto && !dry) await emailOutcome(region, format, { note: `Job crashed: ${msg}` });
     }
   }
   return NextResponse.json({ format, today, results: out });
