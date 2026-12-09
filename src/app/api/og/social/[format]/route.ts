@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { ImageResponse } from "next/og";
 import RadarSlide from "@/components/social/RadarSlide";
 import { decodeJson, verify } from "@/lib/social/sign";
@@ -20,5 +21,6 @@ export async function GET(request: Request) {
   }
   const slide = Math.max(0, Math.min(Number(q.get("s") || 0) || 0, p.titles.length + 1));
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tvtime.online";
-  return new ImageResponse(<RadarSlide p={p} slide={slide} siteUrl={siteUrl} />, { width: 1080, height: 1350 });
+  // .ts (not .tsx) on purpose: the static app bundle only excludes .ts routes (see next.config.mjs).
+  return new ImageResponse(createElement(RadarSlide, { p, slide, siteUrl }), { width: 1080, height: 1350 });
 }
