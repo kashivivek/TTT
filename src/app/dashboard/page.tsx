@@ -579,9 +579,12 @@ function DashboardContent() {
             </div>
           </div>
 
-          <div className="absolute -bottom-6 w-full max-w-lg px-4 left-1/2 -translate-x-1/2">
-          <SearchAutocomplete onSelect={(id, type) => router.push(mediaPath(type, id))} />
-        </div>
+          {/* Explore has its own AI search, so the title search shows on the other tabs only. */}
+          {tab !== "explore" && (
+            <div className="absolute -bottom-6 w-full max-w-lg px-4 left-1/2 -translate-x-1/2">
+              <SearchAutocomplete onSelect={(id, type) => router.push(mediaPath(type, id))} />
+            </div>
+          )}
         </div>
       </header>
 

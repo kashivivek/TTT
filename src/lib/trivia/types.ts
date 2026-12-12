@@ -1,4 +1,4 @@
-export type PackId = "trending" | "bollywood" | "indian-tv" | "sitcoms" | "marvel" | "watchlist";
+export type PackId = "custom" | "trending" | "doomsday" | "dune" | "bollywood" | "sitcoms" | "marvel" | "watchlist";
 
 export interface Pack {
   id: PackId;
@@ -10,14 +10,18 @@ export interface Pack {
 
 export const PACKS: Pack[] = [
   { id: "trending", name: "Trending now", description: "This week's biggest movies and shows", emoji: "🔥" },
+  { id: "doomsday", name: "Avengers: Doomsday", description: "Doomsday and the Avengers films before it", emoji: "🛡️" },
+  { id: "dune", name: "Dune", description: "Arrakis on film and TV, 1984 to Part Three", emoji: "🏜️" },
   { id: "bollywood", name: "Bollywood", description: "Popular Hindi movies", emoji: "🎬" },
-  { id: "indian-tv", name: "Indian TV & web series", description: "Hit shows made in India", emoji: "📺" },
   { id: "sitcoms", name: "Sitcoms", description: "The comedies everyone has seen", emoji: "😂" },
   { id: "marvel", name: "Marvel", description: "The Marvel movies", emoji: "🦸" },
   { id: "watchlist", name: "Our watchlist", description: "Built from the shows you track", emoji: "⭐", needsAccount: true },
 ];
 
-export type QuestionKind = "still" | "cast" | "year" | "rating" | "network" | "seasons";
+export type QuestionKind = "still" | "cast" | "character" | "year" | "rating" | "network" | "seasons";
+
+export const CUSTOM_EXAMPLES = ["90s sitcoms", "Shah Rukh Khan movies", "Christopher Nolan", "Anime everyone knows", "Pixar", "Crime shows on Netflix"];
+export const MAX_PROMPT = 120;
 
 export interface Question {
   kind: QuestionKind;
@@ -45,6 +49,7 @@ export interface Standing {
 export interface HostState {
   phase: Phase;
   pack: PackId;
+  title: string; // pack name, or the custom prompt
   index: number;
   total: number;
   question: PublicQuestion | null;

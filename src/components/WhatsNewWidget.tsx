@@ -8,7 +8,7 @@ import { isNativeApp } from "@/lib/native";
 import Link from "next/link";
 import { PLUS } from "@/lib/plus";
 
-const CURRENT_VERSION = "v7";
+const CURRENT_VERSION = "v8";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=online.tvtime.app";
 const NEW_ACCOUNT_MS = 3 * 24 * 60 * 60 * 1000;
 
@@ -75,27 +75,34 @@ export default function WhatsNewWidget() {
               ✕
             </button>
             <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl">🎮</span>
-                      <h2 className="text-2xl font-bold">New: Trivia Party</h2>
+                      <span className="text-3xl">✨</span>
+                      <h2 className="text-2xl font-bold">Make any quiz with AI</h2>
             </div>
             <div className="space-y-4">
                       <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Play a movie and TV quiz with friends</h3>
-                        <p className="text-sm text-text-muted leading-relaxed">
-                          Open Trivia Party on your TV or laptop. Friends scan the code with their phones to join, no app needed. Fastest right answers win.
+                        <p className="text-base text-text-primary leading-relaxed">
+                          Type an idea and TTT builds a Trivia Party quiz for it in seconds. Play it on your TV, and friends answer on their phones.
                         </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {["90s sitcoms", "Shah Rukh Khan movies", "Christopher Nolan", "Pixar"].map((ex) => (
+                            <span key={ex} className="rounded-full border border-accent-yellow/30 bg-accent-yellow/10 px-3 py-1 text-xs font-semibold text-accent-yellow">
+                              &ldquo;{ex}&rdquo;
+                            </span>
+                          ))}
+                        </div>
+                        <p className="mt-3 text-xs text-text-muted">AI picks the titles; every answer comes from real movie data, so the quiz is always right.</p>
                         <Link
                           href="/party"
                           onClick={handleClose}
-                          className="mt-3 inline-block rounded-full bg-accent-yellow px-5 py-2 text-sm font-bold text-bg-primary hover:brightness-110"
+                          className="mt-4 inline-block rounded-full bg-accent-yellow px-5 py-2.5 text-sm font-bold text-bg-primary hover:brightness-110"
                         >
-                          Start a game
+                          Create a quiz
                         </Link>
                       </div>
                       <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Bollywood, Indian TV, Marvel, sitcoms and more</h3>
+                        <h3 className="font-bold text-lg text-accent-yellow mb-1">New packs: Avengers: Doomsday and Dune</h3>
                         <p className="text-sm text-text-muted leading-relaxed">
-                          Pick a pack, or play with the shows you track.
+                          Get ready for Doomsday with every Avengers film, or test your Arrakis knowledge from 1984 to Part Three. Trending, Bollywood, sitcoms and Marvel are still there.
                         </p>
                       </div>
                       <div>
@@ -127,6 +134,7 @@ export default function WhatsNewWidget() {
                 </button>
                 {showPrevious && (
                   <ul className="mt-4 text-sm text-text-muted space-y-2 list-disc list-inside">
+                    <li>Trivia Party: play a movie and TV quiz on your TV, friends join with their phones.</li>
                     <li>TTT on Google Play: phone, tablet and Android TV.</li>
                     <li>Open Netflix, Prime Video, Disney+ and more straight from Where to Watch.</li>
                     <li>Up-next episodes in your Android TV&apos;s Continue watching row.</li>

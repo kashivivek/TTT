@@ -8,12 +8,13 @@ import { useAuth } from "@/components/AuthProvider";
 import PlusBadge from "@/components/plus/PlusBadge";
 import Options from "@/components/trivia/Options";
 import { apiUrl } from "@/lib/app-routes";
+import { authFetch } from "@/lib/auth-fetch";
 import { getSupabase } from "@/lib/supabase";
 import { isNativeApp, appPlatform } from "@/lib/native";
 import { isTvMode } from "@/lib/tv";
 import { SITE_URL } from "@/lib/site";
 import { joinRoom, newCode, colorFor } from "@/lib/trivia/room";
-import { PACKS, QUESTION_MS, points, type AnswerMsg, type HostState, type PackId, type Question, type Standing } from "@/lib/trivia/types";
+import { CUSTOM_EXAMPLES, MAX_PROMPT, PACKS, QUESTION_MS, points, type AnswerMsg, type HostState, type PackId, type Question, type Standing } from "@/lib/trivia/types";
 
 const REVEAL_MS = 8000;
 
@@ -25,6 +26,13 @@ export default function PartyHost() {
   const [stage, setStage] = useState<"setup" | "loading" | "game">("setup");
   const [pack, setPack] = useState<PackId>("trending");
   const [count, setCount] = useState(10);
+  const [idea, setIdea] = useState("");
+  const [quizTitle, setQuizTitleState] = useState("");
+  const titleRef = useRef("");
+  const setQuizTitle = (t: string) => {
+    titleRef.current = t;
+    setQuizTitleState(t);
+  };
   const [error, setError] = useState("");
   const [code, setCode] = useState("");
   const [qr, setQr] = useState("");
@@ -63,6 +71,7 @@ export default function PartyHost() {
     (phase: HostState["phase"], index: number): HostState => ({
       phase,
       pack,
+      title: titleRef.current,
       index,
       total: questions.current.length,
       question: null,
@@ -147,6 +156,14 @@ export default function PartyHost() {
   useEffect(() => () => void channel.current?.unsubscribe(), []);
 
   async function fetchQuestions(): Promise<Question[]> {
+    if (pack === "custom") {
+      const res = await authFetch("/api/trivia/questions", { method: "POST", body: JSON.stringify({ prompt: idea, count }) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json?.error || "Could not make that quiz");
+      setQuizTitle(json.title || idea);
+      return json.questions;
+    }
+    setQuizTitle(PACKS.find((p) => p.id === pack)?.name || "");
     let ids = "";
     if (pack === "watchlist" && user) {
       const { data } = await getSupabase().from("tracked_shows").select("tmdb_id, media_type").eq("user_id", user.id).limit(60);
@@ -241,9 +258,54 @@ export default function PartyHost() {
           </div>
           <p className="mt-2 text-text-muted lg:text-lg">Open this on your TV or laptop. Friends join with their phones by scanning a code. No app needed to play.</p>
 
-          <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-text-muted">Pick a pack</h2>
+          <section
+            className={`mt-8 rounded-3xl border p-5 transition ${pack === "custom" ? "border-accent-yellow bg-accent-yellow/10" : "border-accent-yellow/30 bg-gradient-to-br from-accent-yellow/10 to-card-surface"}`}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xl" aria-hidden>✨</span>
+              <h2 className="text-lg font-bold">Create your own quiz</h2>
+              <span className="rounded-full bg-accent-yellow/20 px-2 py-0.5 text-[11px] font-bold text-accent-yellow">AI</span>
+            </div>
+            <p className="mt-1 text-sm text-text-muted">Type any idea. AI picks the movies and shows, and every answer is checked against real movie data.</p>
+            {user ? (
+              <>
+                <input
+                  value={idea}
+                  onChange={(e) => {
+                    setIdea(e.target.value.slice(0, MAX_PROMPT));
+                    setPack("custom");
+                  }}
+                  onFocus={() => idea && setPack("custom")}
+                  maxLength={MAX_PROMPT}
+                  placeholder="e.g. 90s sitcoms, Shah Rukh Khan movies, Pixar"
+                  className="mt-4 w-full rounded-2xl border border-white/15 bg-bg-primary px-4 py-3.5 text-lg outline-none focus:border-accent-yellow"
+                />
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {CUSTOM_EXAMPLES.map((ex) => (
+                    <button
+                      key={ex}
+                      type="button"
+                      onClick={() => {
+                        setIdea(ex);
+                        setPack("custom");
+                      }}
+                      className={`rounded-full border px-3 py-1.5 text-sm ${idea === ex ? "border-accent-yellow text-accent-yellow" : "border-white/15 text-text-muted hover:text-text-primary"}`}
+                    >
+                      {ex}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <Link href="/login" className="mt-4 inline-block rounded-full border border-accent-yellow/50 px-5 py-2.5 text-sm font-bold text-accent-yellow">
+                Sign in to create your own quiz
+              </Link>
+            )}
+          </section>
+
+          <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-text-muted">Or pick a pack</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {PACKS.map((p) => {
+            {PACKS.filter((p) => p.id !== "custom").map((p) => {
               const locked = p.needsAccount && !user;
               return (
                 <button
@@ -281,11 +343,10 @@ export default function PartyHost() {
           <button
             type="button"
             onClick={createRoom}
-            disabled={stage === "loading"}
-            autoFocus
+            disabled={stage === "loading" || (pack === "custom" && idea.trim().length < 2)}
             className="mt-8 w-full rounded-full bg-accent-yellow py-4 text-lg font-extrabold text-black hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-12"
           >
-            {stage === "loading" ? "Getting questions ready…" : "Create game"}
+            {stage === "loading" ? (pack === "custom" ? "AI is making your quiz…" : "Getting questions ready…") : "Create game"}
           </button>
         </div>
       </main>
@@ -312,7 +373,7 @@ export default function PartyHost() {
               <h1 className="text-3xl font-extrabold">Trivia Party</h1>
               <PlusBadge compact />
             </div>
-            <p className="text-text-muted">{PACKS.find((p) => p.id === pack)?.name} · {questions.current.length} questions</p>
+            <p className="text-text-muted">{pack === "custom" ? `✨ Your quiz: ${quizTitle}` : quizTitle} · {questions.current.length} questions</p>
             <h2 className="mt-6 text-lg font-bold">Players ({playerList.length})</h2>
             <div className="mt-3 flex min-h-[120px] flex-wrap content-start gap-3">
               {playerList.length === 0 && <p className="text-text-muted">Waiting for players to join…</p>}
