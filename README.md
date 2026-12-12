@@ -175,6 +175,7 @@ Run migrations **in order** in the Supabase SQL editor (when it warns about "RLS
 1. `20261003000000_retention_and_security.sql` — run on prod. Removes the old "Allow all access" policy, de-dupes `watch_history`, adds unique/perf indexes, new tables (`profiles`, `comment_reactions`, `comment_reports`, `notification_preferences`, `push_subscriptions`, `account_deletions`), enables RLS everywhere.
 2. `20261004000000_native_push.sql` — run on prod. Adds `push_subscriptions.platform`.
 3. `20261208000000_social_posts.sql` — run on prod. Adds `social_posts` and `social_blocklist` (RLS on, service role only) for the social auto-post.
+4. `20261211000000_admin_analytics.sql` — **not yet run on prod.** Adds `app_admins` (seeded with the owner), `page_activity` (daily screen views; writes only via `log_page_view()`), and `admin_stats()` (service role only) for the admin console.
 
 Schema facts worth remembering:
 
@@ -330,6 +331,12 @@ Notification icon: `android/app/src/main/res/drawable/ic_stat_notify.xml` (white
 - `npm run ios` opens Xcode; runs in the Simulator without an account.
 - Needs: Apple Developer account ($99/yr), signing team in Xcode, APNs key uploaded to Firebase, iOS push wiring (APNs token → FCM), Associated Domains, `APPLE_TEAM_ID`.
 - Risk: App Review guideline 4.2 (web-wrapper apps) — lower now that the UI ships inside the app.
+
+## Admin console
+
+`/admin` (link in Profile, shown only to admins). Admins are rows in `app_admins` (add one in the SQL editor: `insert into app_admins (user_id) select id from auth.users where email = '...';`). `/api/admin/stats` checks the caller is in `app_admins`, then calls `admin_stats(days)`. Shows accounts, active users (today/7/30 days), who came back vs never came back, D1/D7/D30 retention, weekly cohorts, most used screens, platforms, feature usage, newest and most active accounts.
+- **Activity** = screen views + sign-ins + anything watched/rated/commented/favorited/reacted, on or after the sign-up day.
+- **Screen views** are logged by `src/lib/page-activity.ts` (called from `AnalyticsTracker`) through `log_page_view()`, which only accepts known screens. Signed-out visitors are counted without any identifier. Web and app URLs map to one name (`/shows/123` and `/show?id=123` are both `/show`); dashboard tabs count separately.
 
 ## Social auto-post (Instagram + Facebook)
 

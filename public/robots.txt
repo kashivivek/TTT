@@ -7,6 +7,7 @@ Disallow: /profile
 Disallow: /calendar
 Disallow: /update-password
 Disallow: /welcome
+Disallow: /admin
 
 # Explicitly permit Google AdSense review crawlers
 User-agent: Mediapartners-Google
@@ -19,6 +20,7 @@ Disallow: /dashboard
 Disallow: /profile
 Disallow: /calendar
 Disallow: /update-password
+Disallow: /admin
 
 # Link to your sitemap
 Sitemap: https://tvtime.online/sitemap.xml

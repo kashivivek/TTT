@@ -3,6 +3,20 @@
 Pick items by ID (e.g. "let's do R3"). Status: Todo / In progress / Done.
 Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and **more weekly active users** (retention).
 
+## Owner priorities (Dec 2026)
+
+| ID | Item | Why | Effort | Status |
+|---|---|---|---|---|
+| R19 | **Admin console** (`/admin`, admins only via `app_admins`): accounts, active users, returning vs never came back, retention, weekly cohorts, most used screens, platforms, feature usage | Know how many people use TTT and what they use | M | Built (run migration `20261211000000_admin_analytics.sql`) |
+| R20 | **Explore / home revamp, IMDb-style**: rich sections (trending, top rated, new on each service, by language incl. Indian languages, genres, coming soon), better search with filters, title pages with cast, trailers and "where to watch" up front | Makes TTT a place to discover, not just track; more time in app | L | Todo |
+| R21 | **Trivia**: daily 5-question quiz, streaks, shareable result card, show packs from shows you track (spoiler-safe). Plan: [docs/premium-plan.md](docs/premium-plan.md) | Daily habit + viral share card | M | Todo |
+| R22 | **TTT Plus** (paid tier): ad-free, unlimited trivia, advanced stats, themes. Tracking stays free. Plan: [docs/premium-plan.md](docs/premium-plan.md) | Revenue | L | Plan drafted |
+| R23 | **Recap as Instagram Story card** (1080x1920) + "Share to Stories" + December banner (finishes R8) | Wrapped-style sharing, deadline 31 Dec | S | Todo |
+| R24 | **Auto Reels** from Release Radar slides | Reels reach non-followers; carousels mostly don't | M | Todo |
+| R25 | **Telegram / WhatsApp Channel** feed of the Release Radar | Cheap reach in India | S | Todo |
+| R26 | **Taste match** with friends ("82% alike") + invite link (part of R9) | Each user brings a friend | M | Todo |
+| R27 | **What to watch tonight** (mood pick, Groq) with a share card | Fun, shareable | S | Todo |
+
 ## Now: conversion (next week's run)
 
 | ID | Item | Why | Effort | Status |
@@ -22,7 +36,7 @@ Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and 
 | R8 | **"Share your week" card** + promote the year-in-TV recap in December | Free word-of-mouth from happy users | M | Todo |
 | R9 | **Invite friends / see what friends watch** | Social = retention + invites | L | Todo |
 | R10 | **Play listing refresh**: screenshots lead with streaming deep links, Google TV row, reminders; new short description | Store conversion | S | Todo |
-| R18 | **Daily social auto-post** (Instagram + Facebook first; others later), led by the **Release Radar** ("out this week, track it in TTT") with real TMDB posters: generated from TMDB + aggregates + Groq. Plan: [docs/social-autopost-plan.md](docs/social-autopost-plan.md) | Followers → sign-ups without daily manual work | L | Todo |
+| R18 | **Daily social auto-post** (Instagram + Facebook first; others later), led by the **Release Radar** ("out this week, track it in TTT") with real TMDB posters: generated from TMDB + aggregates + Groq. Plan: [docs/social-autopost-plan.md](docs/social-autopost-plan.md) | Followers → sign-ups without daily manual work | L | Phase 1 built (Release Radar + Trending, IG + FB, auto mode) |
 
 ## Later: SEO (slow, compounding, also helps AdSense)
 

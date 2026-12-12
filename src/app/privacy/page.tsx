@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <h2>Information collected automatically</h2>
       <ul>
-        <li><strong>Usage analytics:</strong> pages visited and in-app actions (for example, marking an episode watched) so we can understand which features are used. We use Vercel Analytics and PostHog for this. For visitors in Europe, analytics run without storing an identifier on your device.</li>
+        <li><strong>Usage analytics:</strong> pages visited and in-app actions (for example, marking an episode watched) so we can understand which features are used. We use Vercel Analytics, PostHog and our own database for this (a daily count of screens opened, linked to your account if you are signed in). For visitors in Europe, analytics run without storing an identifier on your device.</li>
         <li><strong>Performance data:</strong> page load timings via Vercel Speed Insights.</li>
         <li><strong>Technical data:</strong> IP address, browser type and device information, which our hosting provider records in standard server logs and uses for security and rate limiting.</li>
         <li><strong>Local storage:</strong> we store small items in your browser (such as your login session and dismissed prompts) so the app works and remembers your choices.</li>
