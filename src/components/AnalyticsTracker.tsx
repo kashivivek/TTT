@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { identify, trackPageview } from "@/lib/analytics";
+import { logPageView } from "@/lib/page-activity";
 
 export default function AnalyticsTracker() {
   const { user, loading } = useAuth();
@@ -19,5 +20,19 @@ export default function AnalyticsTracker() {
     trackPageview();
   }, [pathname, loading]);
 
+  return (
+    <Suspense fallback={null}>
+      <PageActivity ready={!loading} />
+    </Suspense>
+  );
+}
+
+/** Logs each screen (including dashboard tabs) for the admin console. Waits for auth so views are attributed to the right user. */
+function PageActivity({ ready }: { ready: boolean }) {
+  const pathname = usePathname();
+  const tab = useSearchParams().get("tab");
+  useEffect(() => {
+    if (ready) logPageView(pathname, tab);
+  }, [pathname, tab, ready]);
   return null;
 }

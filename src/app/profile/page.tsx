@@ -14,6 +14,7 @@ import ReviewsTab from "@/components/profile/ReviewsTab";
 import BadgesTab from "@/components/profile/BadgesTab";
 import ProfileInsights from "@/components/profile/ProfileInsights";
 import NotificationSettings from "@/components/profile/NotificationSettings";
+import AdminLink from "@/components/profile/AdminLink";
 import EmailSettings from "@/components/profile/EmailSettings";
 import SiteFooter from "@/components/SiteFooter";
 import { authFetch } from "@/lib/auth-fetch";
@@ -606,6 +607,8 @@ export default function ProfilePage() {
             </div>
           )}
         </section>
+
+        <AdminLink />
 
         <NotificationSettings userId={user.id} />
 
