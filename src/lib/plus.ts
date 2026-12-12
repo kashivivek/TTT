@@ -7,7 +7,7 @@ export const PLUS = {
   sheetBody:
     "These features will be part of TTT Plus. While we launch, they are free for everyone, no payment needed. We will tell you well before anything changes.",
   features: [
-    { id: "trivia-party", name: "Trivia Party", description: "Host a quiz on your TV; friends join with their phones.", soon: true },
+    { id: "trivia-party", name: "Trivia Party", description: "Host a quiz on your TV; friends join with their phones.", soon: false },
     { id: "ai-picks", name: "AI picks", description: "Ask for a mood or vibe, or tap ✨ Suggest me.", soon: false },
     { id: "year-in-tv", name: "Your year in TV", description: "Your yearly recap and share card.", soon: false },
   ],

@@ -61,6 +61,8 @@ const FEATURE_ROWS: [string, string][] = [
   ["favorites", "Favorites added"],
   ["badges", "Badges earned"],
   ["lists_created", "Custom lists created"],
+  ["trivia_games", "Trivia Party games played"],
+  ["trivia_players", "Trivia Party players (total)"],
   ["feedback", "Feedback messages"],
   ["deletions", "Accounts deleted"],
 ];

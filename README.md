@@ -176,6 +176,7 @@ Run migrations **in order** in the Supabase SQL editor (when it warns about "RLS
 2. `20261004000000_native_push.sql` — run on prod. Adds `push_subscriptions.platform`.
 3. `20261208000000_social_posts.sql` — run on prod. Adds `social_posts` and `social_blocklist` (RLS on, service role only) for the social auto-post.
 4. `20261211000000_admin_analytics.sql` — run on prod. Adds `app_admins` (seeded with the owner), `page_activity` (daily screen views; writes only via `log_page_view()`), and `admin_stats()` (service role only) for the admin console.
+5. `20261212000000_trivia_party.sql` — run on prod. Adds `/party` and `/play` to `log_page_view()`, and `trivia_games` (one row per finished game: pack, player count; written only via `log_trivia_game()`).
 
 Schema facts worth remembering:
 
@@ -337,6 +338,14 @@ Notification icon: `android/app/src/main/res/drawable/ic_stat_notify.xml` (white
 `/admin` (link in Profile, shown only to admins). Admins are rows in `app_admins` (add one in the SQL editor: `insert into app_admins (user_id) select id from auth.users where email = '...';`). `/api/admin/stats` checks the caller is in `app_admins`, then calls `admin_stats(days)`. Shows accounts, active users (today/7/30 days), who came back vs never came back, D1/D7/D30 retention, weekly cohorts, most used screens, platforms, feature usage, newest and most active accounts.
 - **Activity** = screen views + sign-ins + anything watched/rated/commented/favorited/reacted, on or after the sign-up day.
 - **Screen views** are logged by `src/lib/page-activity.ts` (called from `AnalyticsTracker`) through `log_page_view()`, which only accepts known screens. Signed-out visitors are counted without any identifier. Web and app URLs map to one name (`/shows/123` and `/show?id=123` are both `/show`); dashboard tabs count separately.
+
+## Trivia Party
+
+Roadmap R21. `/party` is the host screen (TV, laptop): pick a pack, show a 4-letter code and QR, run the game. Phones open `/play?code=ABCD` in a browser (no install, no account) and only send answers.
+- **Live link**: Supabase Realtime channel `trivia:<CODE>` (broadcast + presence, nothing stored). The host is the referee: it keeps the answers, times each question (20s), scores (500–1000 points, faster = more), and broadcasts the state. Phones never see the right answer before the reveal.
+- **Questions**: `/api/trivia/questions` builds them from TMDB (`src/lib/trivia/build.ts`): guess the title from a blurred still, who plays a character, first year, first network or season count, highest rated. Every right answer is TMDB data. It skips documentaries, reality/talk shows and real-crime titles, and honours `social_blocklist`.
+- **Packs**: Trending, Bollywood, Indian TV, Sitcoms, Marvel, and "Our watchlist" (host's tracked titles, signed in).
+- Labelled TTT Plus, free for a limited time (`src/lib/plus.ts`). Finished games are counted in the admin console.
 
 ## Social auto-post (Instagram + Facebook)
 

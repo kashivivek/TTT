@@ -9,7 +9,7 @@ Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and 
 |---|---|---|---|---|
 | R19 | **Admin console** (`/admin`, admins only via `app_admins`): accounts, active users, returning vs never came back, retention, weekly cohorts, most used screens, platforms, feature usage | Know how many people use TTT and what they use | M | Built (run migration `20261211000000_admin_analytics.sql`) |
 | R20 | **Explore / home revamp, IMDb-style**: rich sections (trending, top rated, new on each service, by language incl. Indian languages, genres, coming soon), better search with filters, title pages with cast, trailers and "where to watch" up front | Makes TTT a place to discover, not just track; more time in app | L | Todo |
-| R21 | **Trivia**: daily 5-question quiz, streaks, shareable result card, show packs from shows you track (spoiler-safe). Plan: [docs/premium-plan.md](docs/premium-plan.md) | Daily habit + viral share card | M | Todo |
+| R21 | **Trivia Party**: TV hosts, phones join with a code/QR, live leaderboard (phase 1 built: 6 packs, `/party` + `/play`). Next: sounds, share card, daily solo quiz with streaks. Plan: [docs/premium-plan.md](docs/premium-plan.md) | Group fun + viral join link | M | Phase 1 built |
 | R22 | **TTT Plus** (paid tier): ad-free, unlimited trivia, advanced stats, themes. Tracking stays free. Plan: [docs/premium-plan.md](docs/premium-plan.md) | Revenue | L | Plan drafted |
 | R23 | **Recap as Instagram Story card** (1080x1920) + "Share to Stories" + December banner (finishes R8) | Wrapped-style sharing, deadline 31 Dec | S | Todo |
 | R24 | **Auto Reels** from Release Radar slides | Reels reach non-followers; carousels mostly don't | M | Todo |
