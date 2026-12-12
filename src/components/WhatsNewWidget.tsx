@@ -5,8 +5,10 @@ import { createPortal } from "react-dom";
 import { useAuth } from "@/components/AuthProvider";
 import { getSupabase } from "@/lib/supabase";
 import { isNativeApp } from "@/lib/native";
+import Link from "next/link";
+import { PLUS } from "@/lib/plus";
 
-const CURRENT_VERSION = "v6";
+const CURRENT_VERSION = "v7";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=online.tvtime.app";
 const NEW_ACCOUNT_MS = 3 * 24 * 60 * 60 * 1000;
 
@@ -73,49 +75,47 @@ export default function WhatsNewWidget() {
               ✕
             </button>
             <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl">🎉</span>
-                      <h2 className="text-2xl font-bold">TTT is now on Google Play!</h2>
+                      <span className="text-3xl">🎮</span>
+                      <h2 className="text-2xl font-bold">New: Trivia Party</h2>
             </div>
             <div className="space-y-4">
                       <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Get the Android app</h3>
+                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Play a movie and TV quiz with friends</h3>
                         <p className="text-sm text-text-muted leading-relaxed">
-                          Track your shows on your phone, tablet and Android TV with the same account, and get new-episode alerts as real push notifications.
+                          Open Trivia Party on your TV or laptop. Friends scan the code with their phones to join, no app needed. Fastest right answers win.
                         </p>
-                        {isNativeApp() ? (
-                          <p className="mt-3 text-sm text-white">You&apos;re already using it — thanks! A Play Store rating helps a lot. ⭐</p>
-                        ) : (
-                          <>
-                            <a
-                              href={PLAY_STORE_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-3 inline-block"
-                            >
-                              <img src="/badges/google-play-badge.png" alt="Get it on Google Play" width={646} height={250} className="h-16 w-auto -ml-2" />
-                            </a>
-                            <p className="text-[10px] text-text-muted">Google Play and the Google Play logo are trademarks of Google LLC.</p>
-                          </>
-                        )}
+                        <Link
+                          href="/party"
+                          onClick={handleClose}
+                          className="mt-3 inline-block rounded-full bg-accent-yellow px-5 py-2 text-sm font-bold text-bg-primary hover:brightness-110"
+                        >
+                          Start a game
+                        </Link>
                       </div>
                       <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Open your streaming apps directly</h3>
+                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Bollywood, Indian TV, Marvel, sitcoms and more</h3>
                         <p className="text-sm text-text-muted leading-relaxed">
-                          Tap Netflix, Prime Video, Disney+ and more under Where to Watch to jump straight to the title.
+                          Pick a pack, or play with the shows you track.
                         </p>
                       </div>
                       <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">Your next episodes on your TV&apos;s home screen</h3>
+                        <h3 className="font-bold text-lg text-accent-yellow mb-1">{PLUS.name}: {PLUS.offer.toLowerCase()}</h3>
                         <p className="text-sm text-text-muted leading-relaxed">
-                          On Android TV and Google TV, your up-next episodes and watchlist movies appear in the Continue watching row. Pick one to jump right back in.
+                          Features marked ★ PLUS (Trivia Party, AI picks, your year in TV) will be part of {PLUS.name} later. Right now they are free for everyone.
                         </p>
                       </div>
-                      <div>
-                        <h3 className="font-bold text-lg text-accent-yellow mb-1">&ldquo;Finished it?&rdquo; reminders</h3>
-                        <p className="text-sm text-text-muted leading-relaxed">
-                          Open a show or movie in a streaming app from TTT and we&apos;ll nudge you when it&apos;s over. One tap marks the episode watched — no more forgetting to update your progress.
-                        </p>
-                      </div>
+                      {!isNativeApp() && (
+                        <div>
+                          <h3 className="font-bold text-lg text-accent-yellow mb-1">Get the Android app</h3>
+                          <p className="text-sm text-text-muted leading-relaxed">
+                            Phone, tablet and Android TV, with new-episode alerts as real push notifications.
+                          </p>
+                          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
+                            <img src="/badges/google-play-badge.png" alt="Get it on Google Play" width={646} height={250} className="h-16 w-auto -ml-2" />
+                          </a>
+                          <p className="text-[10px] text-text-muted">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+                        </div>
+                      )}
 
               <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                 <button
@@ -127,6 +127,10 @@ export default function WhatsNewWidget() {
                 </button>
                 {showPrevious && (
                   <ul className="mt-4 text-sm text-text-muted space-y-2 list-disc list-inside">
+                    <li>TTT on Google Play: phone, tablet and Android TV.</li>
+                    <li>Open Netflix, Prime Video, Disney+ and more straight from Where to Watch.</li>
+                    <li>Up-next episodes in your Android TV&apos;s Continue watching row.</li>
+                    <li>&ldquo;Finished it?&rdquo; reminders after you open a title in a streaming app.</li>
                     <li>New episode alerts and the Upcoming calendar.</li>
                     <li>Shows with a new season return to your list automatically; undo a mis-tapped episode.</li>
                     <li>Watch streaks, badges and a shareable year-in-TV recap.</li>
