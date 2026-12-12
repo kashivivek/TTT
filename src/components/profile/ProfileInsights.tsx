@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PlusBadge from "@/components/plus/PlusBadge";
 import { getSupabase } from "@/lib/supabase";
 import { getTvDetails } from "@/lib/tmdb";
 import { BADGES, computeStreaks } from "@/lib/badges";
@@ -145,7 +146,10 @@ export default function ProfileInsights({ userId, displayName }: { userId: strin
       <div className="bg-gradient-to-br from-accent-yellow/20 to-orange-500/10 border border-accent-yellow/20 rounded-xl p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-text-muted text-xs uppercase tracking-wide">Your {recap?.year ?? new Date().getFullYear()} so far</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-text-muted text-xs uppercase tracking-wide">Your {recap?.year ?? new Date().getFullYear()} so far</p>
+              <PlusBadge compact />
+            </div>
             <p className="text-2xl font-extrabold">{recap ? `${recap.episodes} eps · ${recap.movies} movies` : "…"}</p>
             <p className="text-xs text-text-muted truncate">
               {recap ? `${recap.hours} hours${recap.topShows.length ? ` · Top: ${recap.topShows.join(", ")}` : ""}` : ""}

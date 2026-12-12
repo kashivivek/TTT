@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, FormEvent } from "react";
+import PlusBadge from "@/components/plus/PlusBadge";
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -591,12 +592,13 @@ function DashboardContent() {
           <div className="space-y-8">
             <div className="bg-card-surface p-6 rounded-3xl border border-white/10 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-                <div className="flex items-center gap-3">
-                  <h2 className="text-2xl font-bold text-text-primary">TV Time Suggestions</h2>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="text-2xl font-bold text-text-primary">TTT Suggestions</h2>
                   <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-2 text-xs text-text-muted">
                     <span>✨</span>
                     <span>AI Suggestions</span>
                   </div>
+                  <PlusBadge />
                 </div>
               </div>
               <p className="text-text-muted text-sm mt-1">Ask for a mood, genre, or vibe and get recommendations from trending movies and TV shows.</p>
