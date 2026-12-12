@@ -344,7 +344,8 @@ Notification icon: `android/app/src/main/res/drawable/ic_stat_notify.xml` (white
 Roadmap R21. `/party` is the host screen (TV, laptop): pick a pack, show a 4-letter code and QR, run the game. Phones open `/play?code=ABCD` in a browser (no install, no account) and only send answers.
 - **Live link**: Supabase Realtime channel `trivia:<CODE>` (broadcast + presence, nothing stored). The host is the referee: it keeps the answers, times each question (20s), scores (500–1000 points, faster = more), and broadcasts the state. Phones never see the right answer before the reveal.
 - **Questions**: `/api/trivia/questions` builds them from TMDB (`src/lib/trivia/build.ts`): guess the title from a blurred still, who plays a character, first year, first network or season count, highest rated. Every right answer is TMDB data. It skips documentaries, reality/talk shows and real-crime titles, and honours `social_blocklist`.
-- **Packs**: Trending, Bollywood, Indian TV, Sitcoms, Marvel, and "Our watchlist" (host's tracked titles, signed in).
+- **Packs**: Trending, Avengers: Doomsday, Dune (fixed TMDB ids), Bollywood, Sitcoms, Marvel, and "Our watchlist" (host's tracked titles, signed in).
+- **Create your own (AI)**: signed-in hosts type an idea; `POST /api/trivia/questions` asks Groq (`src/lib/groq.ts`, shared with Explore suggestions) for "Title (year)" picks, keeps only TMDB matches whose name and year agree, then builds questions from TMDB as usual. 15 quizzes per user per hour.
 - Labelled TTT Plus, free for a limited time (`src/lib/plus.ts`). Finished games are counted in the admin console.
 
 ## Social auto-post (Instagram + Facebook)

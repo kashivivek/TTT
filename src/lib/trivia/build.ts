@@ -46,7 +46,34 @@ function withOptions(prompt: Omit<Question, "options" | "answer">, correct: stri
   return { ...prompt, options, answer: options.indexOf(correct) };
 }
 
-async function listFor(pack: PackId, ids: string[]): Promise<{ id: number; type: "movie" | "tv" }[]> {
+type Ref = { id: number; type: "movie" | "tv" };
+
+// Franchise packs are fixed TMDB ids (checked by hand), so they never drift to look-alike titles.
+const FIXED: Partial<Record<PackId, Ref[]>> = {
+  doomsday: [
+    { id: 1003596, type: "movie" }, // Avengers: Doomsday
+    { id: 24428, type: "movie" }, // The Avengers
+    { id: 99861, type: "movie" }, // Avengers: Age of Ultron
+    { id: 271110, type: "movie" }, // Captain America: Civil War
+    { id: 299536, type: "movie" }, // Avengers: Infinity War
+    { id: 299534, type: "movie" }, // Avengers: Endgame
+    { id: 986056, type: "movie" }, // Thunderbolts*
+    { id: 617126, type: "movie" }, // The Fantastic Four: First Steps
+    { id: 822119, type: "movie" }, // Captain America: Brave New World
+  ],
+  dune: [
+    { id: 438631, type: "movie" }, // Dune (2021)
+    { id: 693134, type: "movie" }, // Dune: Part Two
+    { id: 1170608, type: "movie" }, // Dune: Part Three
+    { id: 841, type: "movie" }, // Dune (1984)
+    { id: 90228, type: "tv" }, // Dune: Prophecy
+    { id: 19566, type: "tv" }, // Frank Herbert's Dune (2000)
+    { id: 9156, type: "tv" }, // Frank Herbert's Children of Dune
+  ],
+};
+
+async function listFor(pack: PackId, ids: string[]): Promise<Ref[]> {
+  if (FIXED[pack]) return FIXED[pack]!;
   const pages = async (endpoint: string, type?: "movie" | "tv") => {
     const sep = endpoint.includes("?") ? "&" : "?";
     const results = await Promise.all(
@@ -60,13 +87,12 @@ async function listFor(pack: PackId, ids: string[]): Promise<{ id: number; type:
   switch (pack) {
     case "bollywood":
       return pages("/discover/movie?with_original_language=hi&sort_by=popularity.desc&vote_count.gte=50", "movie");
-    case "indian-tv":
-      return pages("/discover/tv?with_origin_country=IN&sort_by=popularity.desc&vote_count.gte=10", "tv");
     case "sitcoms":
       return pages("/discover/tv?with_genres=35&with_original_language=en&sort_by=vote_count.desc", "tv");
     case "marvel":
       return pages("/discover/movie?with_companies=420&sort_by=popularity.desc&vote_count.gte=100", "movie");
     case "watchlist":
+    case "custom":
       return ids
         .map((s) => s.split(":"))
         .filter(([t, n]) => (t === "tv" || t === "movie") && /^\d+$/.test(n))
@@ -113,7 +139,11 @@ async function details(ref: { id: number; type: "movie" | "tv" }): Promise<Title
       backdrop: textless ? `${IMG}${textless.file_path}` : null,
       cast,
       network: ref.type === "tv" ? d.networks?.[0]?.name || null : null,
-      seasons: ref.type === "tv" ? Number(d.number_of_seasons || 0) || null : null,
+      // Only seasons that have aired (TMDB lists announced seasons too).
+      seasons:
+        ref.type === "tv"
+          ? (d.seasons || []).filter((x: { season_number: number; air_date: string | null }) => x.season_number > 0 && x.air_date && x.air_date <= new Date().toISOString().slice(0, 10)).length || null
+          : null,
     };
   } catch {
     return null;
@@ -124,6 +154,12 @@ export async function buildQuestions(pack: PackId, count: number, ids: string[] 
   const refs = shuffle((await listFor(pack, ids)).filter((r) => !blocked.has(r.id))).slice(0, 18);
   const titles = (await Promise.all(refs.map(details))).filter((t): t is Title => !!t && !!t.name);
   if (titles.length < 4) return [];
+  // Same name twice (Dune 1984 and Dune 2021): add the year so every question has one right answer.
+  const seenNames = new Map<string, number>();
+  for (const t of titles) seenNames.set(t.name, (seenNames.get(t.name) || 0) + 1);
+  for (const t of titles) if ((seenNames.get(t.name) || 0) > 1 && t.year) t.name = `${t.name} (${t.year})`;
+  // Few titles (franchise packs, narrow prompts): ask more cast and character questions per title.
+  const perTitle = titles.length < 8 ? 3 : 1;
 
   const names = titles.map((t) => t.name);
   const actors = Array.from(new Set(titles.flatMap((t) => t.cast.map((c) => c.actor))));
@@ -136,9 +172,10 @@ export async function buildQuestions(pack: PackId, count: number, ids: string[] 
       const q = withOptions({ kind: "still", prompt: "Which title is this?", image: t.backdrop, blur: true }, t.name, names);
       if (q) byKind[0].push(q);
     }
-    // Who plays a character
-    const role = t.cast[Math.floor(Math.random() * Math.min(3, t.cast.length))];
-    if (role) {
+    // Who plays a character / who does an actor play
+    // Top-billed roles only (players know the leads), a few more when a pack has few titles.
+    const roles = shuffle(t.cast.slice(0, perTitle > 1 ? 6 : 3)).slice(0, perTitle);
+    roles.forEach((role, n) => {
       const others = actors.filter((a) => !t.cast.some((c) => c.actor === a));
       const q = withOptions(
         { kind: "cast", prompt: `Who plays ${role.character} in ${t.name}?`, image: t.backdrop, blur: false },
@@ -146,9 +183,19 @@ export async function buildQuestions(pack: PackId, count: number, ids: string[] 
         others
       );
       if (q) byKind[1].push(q);
-    }
+      if (perTitle > 1 && n < 2) {
+        const otherRoles = t.cast.filter((c) => c.actor !== role.actor).map((c) => c.character);
+        const pool = otherRoles.length >= 3 ? otherRoles : [...otherRoles, ...titles.flatMap((x) => x.cast.map((c) => c.character))];
+        const c = withOptions(
+          { kind: "character", prompt: `Who does ${role.actor} play in ${t.name}?`, image: t.backdrop, blur: false },
+          role.character,
+          pool.filter((ch) => ch.toLowerCase() !== role.character.toLowerCase())
+        );
+        if (c) byKind[1].push(c);
+      }
+    });
     // Release year
-    if (t.year) {
+    if (t.year && !t.name.endsWith(`(${t.year})`)) {
       const wrong = shuffle([-4, -3, -2, -1, 1, 2, 3, 4].map((d) => String(t.year! + d)).filter((y) => Number(y) <= new Date().getFullYear() + 1));
       const q = withOptions(
         { kind: "year", prompt: `When did ${t.name} first come out?`, image: t.backdrop, blur: false },
