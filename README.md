@@ -175,7 +175,7 @@ Run migrations **in order** in the Supabase SQL editor (when it warns about "RLS
 1. `20261003000000_retention_and_security.sql` — run on prod. Removes the old "Allow all access" policy, de-dupes `watch_history`, adds unique/perf indexes, new tables (`profiles`, `comment_reactions`, `comment_reports`, `notification_preferences`, `push_subscriptions`, `account_deletions`), enables RLS everywhere.
 2. `20261004000000_native_push.sql` — run on prod. Adds `push_subscriptions.platform`.
 3. `20261208000000_social_posts.sql` — run on prod. Adds `social_posts` and `social_blocklist` (RLS on, service role only) for the social auto-post.
-4. `20261211000000_admin_analytics.sql` — **not yet run on prod.** Adds `app_admins` (seeded with the owner), `page_activity` (daily screen views; writes only via `log_page_view()`), and `admin_stats()` (service role only) for the admin console.
+4. `20261211000000_admin_analytics.sql` — run on prod. Adds `app_admins` (seeded with the owner), `page_activity` (daily screen views; writes only via `log_page_view()`), and `admin_stats()` (service role only) for the admin console.
 
 Schema facts worth remembering:
 
