@@ -590,6 +590,21 @@ function DashboardContent() {
         
         {tab === "explore" && (
           <div className="space-y-8">
+            <Link
+              href="/party"
+              className="flex items-center gap-4 rounded-3xl border border-accent-yellow/30 bg-gradient-to-r from-accent-yellow/15 via-card-surface to-card-surface p-5 hover:border-accent-yellow/60"
+            >
+              <span className="text-4xl" aria-hidden>🎮</span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-lg font-bold text-text-primary">Trivia Party</span>
+                  <span className="rounded-full bg-accent-yellow px-1.5 text-[10px] font-extrabold text-black">★ PLUS</span>
+                  <span className="text-xs font-semibold text-accent-yellow">Free for a limited time</span>
+                </span>
+                <span className="block text-sm text-text-muted">Play a movie and TV quiz on your TV. Friends join with their phones.</span>
+              </span>
+              <span className="text-accent-yellow" aria-hidden>→</span>
+            </Link>
             <div className="bg-card-surface p-6 rounded-3xl border border-white/10 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                 <div className="flex flex-wrap items-center gap-3">

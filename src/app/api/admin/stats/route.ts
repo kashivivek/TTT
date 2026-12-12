@@ -15,5 +15,9 @@ export async function GET(request: NextRequest) {
     console.error("admin_stats failed", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
-  return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
+  // Trivia Party (table from 20261212000000_trivia_party.sql; zeros if it is not there yet)
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data: games } = await ctx.admin.from("trivia_games").select("players").gte("created_at", since).limit(10000);
+  const features = { ...(data?.features ?? {}), trivia_games: games?.length ?? 0, trivia_players: (games ?? []).reduce((n: number, g: { players: number }) => n + g.players, 0) };
+  return NextResponse.json({ ...data, features }, { headers: { "Cache-Control": "no-store" } });
 }
