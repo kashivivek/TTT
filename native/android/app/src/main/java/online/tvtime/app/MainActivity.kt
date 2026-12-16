@@ -27,8 +27,8 @@ import online.tvtime.app.ui.AuthScreen
 import online.tvtime.app.ui.Session
 import online.tvtime.app.ui.TttColors
 import online.tvtime.app.ui.TttTheme
-import online.tvtime.app.ui.phone.PhoneHome
-import online.tvtime.app.ui.tv.TvHome
+import online.tvtime.app.ui.phone.PhoneApp
+import online.tvtime.app.ui.tv.TvApp
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -45,13 +45,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             TttTheme {
                 val session by vm.session.collectAsStateWithLifecycle()
-                val home by vm.home.collectAsStateWithLifecycle()
                 Surface(Modifier.fillMaxSize(), color = TttColors.Bg, contentColor = TttColors.Text) { Box(Modifier.fillMaxSize()) {
                     when (val s = session) {
                         Session.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                         Session.SignedOut -> AuthScreen()
                         is Session.SignedIn ->
-                            if (tv) TvHome(home, s.email) else PhoneHome(home, s.email, onRefresh = vm::refresh)
+                            if (tv) TvApp(vm, s.userId, s.email) else PhoneApp(vm, s.userId, s.email)
                     }
                 } }
             }

@@ -9,6 +9,10 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.content.TextContent
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import io.ktor.http.encodeURLParameter
@@ -42,6 +46,18 @@ object Backend {
         val token = supabase.auth.currentSessionOrNull()?.accessToken
         val res = http.get("$SITE_URL$path") {
             if (token != null) header("Authorization", "Bearer $token")
+        }
+        val body = res.bodyAsText()
+        if (!res.status.isSuccess()) throw ApiException(res.status.value, body)
+        return body
+    }
+
+    /** POST JSON to a tvtime.online API route, with the user's token. */
+    suspend fun apiPost(path: String, jsonBody: String): String {
+        val token = supabase.auth.currentSessionOrNull()?.accessToken
+        val res = http.post("$SITE_URL$path") {
+            if (token != null) header("Authorization", "Bearer $token")
+            setBody(TextContent(jsonBody, ContentType.Application.Json))
         }
         val body = res.bodyAsText()
         if (!res.status.isSuccess()) throw ApiException(res.status.value, body)

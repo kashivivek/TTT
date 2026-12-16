@@ -8,6 +8,8 @@ const StreamingApps = registerPlugin<{
 }>("StreamingApps");
 
 /**
+ * Native Android port: native/android/app/src/main/java/online/tvtime/app/data/Streaming.kt (keep the lists in step).
+ *
  * Each service button opens the exact title page (from /api/watch-links) or the service's search.
  * Android only routes web links to apps that claim them (Netflix does; Hulu, Disney+, Prime mostly don't),
  * so in the Android app we send the link straight into the installed service app by package name.

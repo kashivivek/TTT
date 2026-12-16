@@ -1,6 +1,8 @@
 package online.tvtime.app.ui.phone
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,15 +53,18 @@ import online.tvtime.app.data.AuthRepo
 import online.tvtime.app.data.Backend
 import online.tvtime.app.data.TmdbItem
 import online.tvtime.app.data.TrackedShow
+import online.tvtime.app.data.isMovie
 import online.tvtime.app.ui.HomeState
 import online.tvtime.app.ui.TttColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PhoneHome(state: HomeState, email: String?, onRefresh: () -> Unit) {
+fun PhoneHome(state: HomeState, email: String?, onRefresh: () -> Unit, onOpen: (String, Int) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     Scaffold(
+        containerColor = TttColors.Bg,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text("TTT", color = TttColors.Yellow, fontWeight = FontWeight.Black, fontSize = 24.sp) },
@@ -89,10 +94,10 @@ fun PhoneHome(state: HomeState, email: String?, onRefresh: () -> Unit) {
                         }
                     }
                 }
-                if (state.upNext.isNotEmpty()) item { Section("Up next") { ShowRow(state.upNext) } }
-                if (state.waiting.isNotEmpty()) item { Section("Waiting for new episodes") { ShowRow(state.waiting) } }
-                if (state.movies.isNotEmpty()) item { Section("Movies") { ShowRow(state.movies) } }
-                if (state.trending.isNotEmpty()) item { Section("Trending this week") { PosterRow(state.trending) } }
+                if (state.upNext.isNotEmpty()) item { Section("Up next") { ShowRow(state.upNext, onOpen) } }
+                if (state.waiting.isNotEmpty()) item { Section("Waiting for new episodes") { ShowRow(state.waiting, onOpen) } }
+                if (state.movies.isNotEmpty()) item { Section("Movies") { ShowRow(state.movies, onOpen) } }
+                if (state.trending.isNotEmpty()) item { Section("Trending this week") { PosterRow(state.trending, onOpen) } }
             }
         }
     }
@@ -107,15 +112,15 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ShowRow(shows: List<TrackedShow>) {
+private fun ShowRow(shows: List<TrackedShow>, onOpen: (String, Int) -> Unit) {
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(shows, key = { it.tmdbId }) { show -> BackdropCard(show) }
+        items(shows, key = { it.tmdbId }) { show -> BackdropCard(show) { onOpen(if (show.isMovie) "movie" else "tv", show.tmdbId) } }
     }
 }
 
 @Composable
-private fun BackdropCard(show: TrackedShow) {
-    Column(Modifier.width(260.dp)) {
+private fun BackdropCard(show: TrackedShow, onClick: () -> Unit) {
+    Column(Modifier.width(260.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(10.dp)).background(TttColors.Card)) {
             AsyncImage(
                 model = Backend.image(show.backdropPath), contentDescription = null,
@@ -135,10 +140,10 @@ private fun BackdropCard(show: TrackedShow) {
 }
 
 @Composable
-private fun PosterRow(items: List<TmdbItem>) {
+private fun PosterRow(items: List<TmdbItem>, onOpen: (String, Int) -> Unit) {
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(items, key = { "${it.mediaType}-${it.id}" }) { item ->
-            Column(Modifier.width(120.dp)) {
+            Column(Modifier.width(120.dp).clickable { onOpen(item.mediaType ?: "tv", item.id) }) {
                 AsyncImage(
                     model = Backend.image(item.posterPath, "w342"), contentDescription = item.displayName,
                     contentScale = ContentScale.Crop,

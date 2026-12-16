@@ -1,4 +1,6 @@
 /**
+ * Native Android port: native/android/app/src/main/java/online/tvtime/app/data/Progress.kt (keep in step).
+ *
  * Shared "what's next" logic for a tracked show. Works in the browser (via the
  * /api/tmdb proxy) and on the server (direct TMDB) by taking a fetcher.
  *

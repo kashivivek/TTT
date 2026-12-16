@@ -31,6 +31,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import coil3.compose.AsyncImage
@@ -40,7 +41,7 @@ import online.tvtime.app.data.Backend
 import online.tvtime.app.ui.HomeState
 import online.tvtime.app.ui.TttColors
 
-private val tvScheme = darkColorScheme(
+internal val tvScheme = darkColorScheme(
     primary = TttColors.Yellow,
     onPrimary = Color.Black,
     background = TttColors.Bg,
@@ -52,18 +53,18 @@ private val tvScheme = darkColorScheme(
     border = TttColors.Yellow,
 )
 
-private data class TvTile(val key: String, val title: String, val subtitle: String, val image: String?, val poster: Boolean)
+internal data class TvTile(val key: String, val title: String, val subtitle: String, val image: String?, val poster: Boolean, val type: String, val id: Int)
 
 /** 10-foot home for Android TV: rows of large focusable cards, driven by the D-pad. */
 @Composable
-fun TvHome(state: HomeState, email: String?) {
+fun TvHome(state: HomeState, email: String?, onOpen: (String, Int) -> Unit, onExplore: () -> Unit, onSearch: () -> Unit) {
     val scope = rememberCoroutineScope()
     MaterialTheme(colorScheme = tvScheme) {
         val rows = buildList {
-            if (state.upNext.isNotEmpty()) add("Up next" to state.upNext.map { TvTile("t${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false) })
-            if (state.waiting.isNotEmpty()) add("Waiting for new episodes" to state.waiting.map { TvTile("w${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false) })
-            if (state.movies.isNotEmpty()) add("Movies" to state.movies.map { TvTile("m${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false) })
-            if (state.trending.isNotEmpty()) add("Trending this week" to state.trending.map { TvTile("x${it.mediaType}${it.id}", it.displayName, it.year, Backend.image(it.posterPath, "w342"), true) })
+            if (state.upNext.isNotEmpty()) add("Up next" to state.upNext.map { TvTile("t${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false, "tv", it.tmdbId) })
+            if (state.waiting.isNotEmpty()) add("Waiting for new episodes" to state.waiting.map { TvTile("w${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false, "tv", it.tmdbId) })
+            if (state.movies.isNotEmpty()) add("Movies" to state.movies.map { TvTile("m${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false, "movie", it.tmdbId) })
+            if (state.trending.isNotEmpty()) add("Trending this week" to state.trending.map { TvTile("x${it.mediaType}${it.id}", it.displayName, it.year, Backend.image(it.posterPath, "w342"), true, it.mediaType ?: "tv", it.id) })
         }
         LazyColumn(
             Modifier.fillMaxSize().background(TttColors.Bg),
@@ -74,8 +75,10 @@ fun TvHome(state: HomeState, email: String?) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("TTT", color = TttColors.Yellow, fontSize = 36.sp, fontWeight = FontWeight.Black)
                     Spacer(Modifier.weight(1f))
+                    Button(onClick = onSearch, modifier = Modifier.padding(end = 12.dp)) { Text("Search") }
+                    Button(onClick = onExplore, modifier = Modifier.padding(end = 24.dp)) { Text("Explore") }
                     email?.let { Text(it, color = TttColors.Muted, modifier = Modifier.padding(end = 16.dp)) }
-                    Button(onClick = { scope.launch { AuthRepo.signOut() } }) { Text("Sign out") }
+                    OutlinedButton(onClick = { scope.launch { AuthRepo.signOut() } }) { Text("Sign out") }
                 }
             }
             if (state.loading && rows.isEmpty()) item { Text("Loading…", color = TttColors.Muted) }
@@ -84,7 +87,7 @@ fun TvHome(state: HomeState, email: String?) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(title, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TttColors.Text)
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(20.dp), contentPadding = PaddingValues(vertical = 8.dp)) {
-                        items(tiles, key = { it.key }) { TvCard(it) }
+                        items(tiles, key = { it.key }) { TvCard(it) { onOpen(it.type, it.id) } }
                     }
                 }
             }
@@ -93,10 +96,10 @@ fun TvHome(state: HomeState, email: String?) {
 }
 
 @Composable
-private fun TvCard(tile: TvTile) {
+internal fun TvCard(tile: TvTile, onClick: () -> Unit) {
     Column(Modifier.width(if (tile.poster) 150.dp else 300.dp)) {
         Card(
-            onClick = { /* Title pages arrive in phase 2 */ },
+            onClick = onClick,
             modifier = Modifier.fillMaxWidth().aspectRatio(if (tile.poster) 2f / 3f else 16f / 9f),
             shape = CardDefaults.shape(RoundedCornerShape(12.dp)),
             scale = CardDefaults.scale(focusedScale = 1.08f),
