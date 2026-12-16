@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TTT</string>
+    <color name="ttt_bg">#141414</color>
+    <color name="notification_accent">#FFD200</color>
+
+    <style name="Theme.TTT" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ttt_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.TTT.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ttt_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.TTT</item>
+    </style>
+</resources>

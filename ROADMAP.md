@@ -16,6 +16,7 @@ Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and 
 | R25 | **Telegram / WhatsApp Channel** feed of the Release Radar | Cheap reach in India | S | Todo |
 | R26 | **Taste match** with friends ("82% alike") + invite link (part of R9) | Each user brings a friend | M | Todo |
 | R27 | **What to watch tonight** (mood pick, Groq) with a share card | Fun, shareable | S | Todo |
+| R28 | **Native apps**: Kotlin/Compose for Android phone + TV (`native/android`), then SwiftUI iOS. Parity tracked in [docs/feature-parity.md](docs/feature-parity.md) | Smoother feel, widgets, TV remote UI, App Store acceptance | L | Phase 1 built (sign-in, home, TV home) |
 
 ## Now: conversion (next week's run)
 
@@ -50,7 +51,7 @@ Goal for the next weeks: **more sign-ups** (landing → sign-up conversion) and 
 
 | ID | Item | Why | Effort | Status |
 |---|---|---|---|---|
-| R14 | iOS app (needs Apple Developer account) | Half the phone market | L | Todo |
+| R14 | iOS app, native SwiftUI (friend's Apple Developer account) | Half the phone market | L | Todo (after R28 foundation) |
 | R15 | Netflix viewing-history import (CSV) | Fills history without manual marking | M | Todo |
 | R16 | Trakt sync | Power users who scrobble from Plex/Kodi | M | Todo |
 | R17 | Custom lists UI polish + public shareable lists | Discovery + sharing | M | Todo |
