@@ -88,6 +88,8 @@ data class ShowDetails(
     val genres: List<Genre> = emptyList(),
     val seasons: List<SeasonSummary> = emptyList(),
     val credits: Credits? = null,
+    @SerialName("next_episode_to_air") val nextEpisodeToAir: EpisodeRef? = null,
+    @SerialName("last_episode_to_air") val lastEpisodeToAir: EpisodeRef? = null,
 ) {
     /** Real seasons, without "Specials" (season 0). */
     val mainSeasons: List<SeasonSummary> get() = seasons.filter { it.number > 0 }
@@ -136,3 +138,12 @@ data class RegionProviders(
 
 @Serializable
 data class ProvidersResponse(val results: Map<String, RegionProviders> = emptyMap())
+
+/** TMDB next_episode_to_air / last_episode_to_air. */
+@Serializable
+data class EpisodeRef(
+    @SerialName("season_number") val season: Int = 0,
+    @SerialName("episode_number") val episode: Int = 0,
+    val name: String = "",
+    @SerialName("air_date") val airDate: String? = null,
+)

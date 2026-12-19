@@ -6,6 +6,10 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Push notifications need app/google-services.json from the Firebase console (not committed).
+// Without it the app builds and runs; notifications stay off.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 // Public client config comes from the repo's .env.local (same values the website uses), or from
 // Gradle properties / environment variables of the same name. Nothing secret is compiled in:
 // the anon key is public and protected by Row Level Security, like on the web.
@@ -102,4 +106,7 @@ dependencies {
     implementation(libs.supabase.auth)
     implementation(libs.supabase.postgrest)
     implementation(libs.ktor.okhttp)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
 }

@@ -59,26 +59,14 @@ import online.tvtime.app.ui.TttColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PhoneHome(state: HomeState, email: String?, onRefresh: () -> Unit, onOpen: (String, Int) -> Unit) {
-    var menu by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
+fun PhoneHome(state: HomeState, onRefresh: () -> Unit, onOpen: (String, Int) -> Unit, onProfile: () -> Unit) {
     Scaffold(
         containerColor = TttColors.Bg,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text("TTT", color = TttColors.Yellow, fontWeight = FontWeight.Black, fontSize = 24.sp) },
-                actions = {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.AccountCircle, "Account") }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        email?.let { DropdownMenuItem(text = { Text(it, color = TttColors.Muted) }, onClick = {}, enabled = false) }
-                        DropdownMenuItem(
-                            text = { Text("Sign out") },
-                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.Logout, null) },
-                            onClick = { menu = false; scope.launch { AuthRepo.signOut() } },
-                        )
-                    }
-                },
+                actions = { IconButton(onClick = onProfile) { Icon(Icons.Default.AccountCircle, "Profile") } },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = TttColors.Bg),
             )
         },

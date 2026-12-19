@@ -9,6 +9,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import online.tvtime.app.data.Backend
 import online.tvtime.app.data.LibraryRepo
 import online.tvtime.app.data.TmdbItem
@@ -38,6 +41,22 @@ class AppViewModel : ViewModel() {
     private val _home = MutableStateFlow(HomeState())
     val home: StateFlow<HomeState> = _home.asStateFlow()
 
+    /** Route to open from a tvtime.online link or a tapped notification (see Links). */
+    private val _pendingRoute = MutableStateFlow<String?>(null)
+    val pendingRoute: StateFlow<String?> = _pendingRoute.asStateFlow()
+
+    /** Show the "What's new" dialog for this app version. */
+    private val _whatsNew = MutableStateFlow(false)
+    val whatsNew: StateFlow<Boolean> = _whatsNew.asStateFlow()
+
+    fun openLink(link: String?) {
+        Links.route(link)?.let { _pendingRoute.value = it }
+    }
+
+    fun routeHandled() {
+        _pendingRoute.value = null
+    }
+
     init {
         viewModelScope.launch {
             Backend.supabase.auth.sessionStatus
@@ -49,7 +68,10 @@ class AppViewModel : ViewModel() {
                         is SessionStatus.Initializing -> Session.Loading
                         else -> Session.SignedOut
                     }
-                    if (_session.value is Session.SignedIn) refresh()
+                    if (_session.value is Session.SignedIn) {
+                        refresh()
+                        checkWhatsNew()
+                    }
                 }
         }
     }
@@ -64,5 +86,28 @@ class AppViewModel : ViewModel() {
                 _home.value.copy(loading = false, error = "Couldn't load your shows. Check your connection.")
             }
         }
+    }
+
+    // Same rules as WhatsNewWidget.tsx, with its own key so the web changelog still shows on the web.
+    private fun checkWhatsNew() {
+        val user = Backend.supabase.auth.currentUserOrNull() ?: return
+        if (user.userMetadata?.get(WHATS_NEW_KEY)?.jsonPrimitive?.content == WHATS_NEW_VERSION) return
+        val created = user.createdAt?.toEpochMilliseconds() ?: 0L
+        if (System.currentTimeMillis() - created < NEW_ACCOUNT_MS) markWhatsNewSeen() else _whatsNew.value = true
+    }
+
+    fun markWhatsNewSeen() {
+        _whatsNew.value = false
+        viewModelScope.launch {
+            runCatching {
+                Backend.supabase.auth.updateUser { data = buildJsonObject { put(WHATS_NEW_KEY, WHATS_NEW_VERSION) } }
+            }
+        }
+    }
+
+    companion object {
+        const val WHATS_NEW_KEY = "last_seen_native_whats_new"
+        const val WHATS_NEW_VERSION = "android-2.0"
+        private const val NEW_ACCOUNT_MS = 3L * 24 * 60 * 60 * 1000
     }
 }

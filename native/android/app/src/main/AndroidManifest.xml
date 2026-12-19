@@ -70,7 +70,24 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="tvtime.online" />
+                <!-- Only pages the app has; everything else (/party, /privacy, ...) stays in the browser. -->
+                <data android:pathPrefix="/shows/" />
+                <data android:pathPrefix="/movies/" />
+                <data android:path="/show" />
+                <data android:path="/movie" />
+                <data android:path="/calendar" />
+                <data android:path="/profile" />
+                <data android:path="/dashboard" />
             </intent-filter>
         </activity>
+
+        <service android:name=".TttMessagingService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_notify" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/notification_accent" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="new_episodes" />
     </application>
 </manifest>

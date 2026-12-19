@@ -20,6 +20,7 @@ object TitleRepo {
     suspend fun show(id: Int): ShowDetails = json.decodeFromString(Backend.tmdb("/tv/$id?append_to_response=credits"))
     suspend fun showBasic(id: Int): ShowDetails = json.decodeFromString(Backend.tmdb("/tv/$id"))
     suspend fun movie(id: Int): MovieDetails = json.decodeFromString(Backend.tmdb("/movie/$id?append_to_response=credits"))
+    suspend fun movieBasic(id: Int): MovieDetails = json.decodeFromString(Backend.tmdb("/movie/$id"))
     suspend fun season(id: Int, season: Int): SeasonDetails = json.decodeFromString(Backend.tmdb("/tv/$id/season/$season"))
 
     suspend fun providers(type: String, id: Int): ProvidersResponse =

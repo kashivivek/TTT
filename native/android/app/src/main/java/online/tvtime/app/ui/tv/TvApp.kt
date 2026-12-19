@@ -1,6 +1,8 @@
 package online.tvtime.app.ui.tv
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -12,6 +14,8 @@ import androidx.navigation.navArgument
 import androidx.tv.material3.MaterialTheme
 import online.tvtime.app.ui.AppViewModel
 import online.tvtime.app.ui.ExploreViewModel
+import online.tvtime.app.ui.ProfileViewModel
+import online.tvtime.app.ui.WhatsNewDialog
 import online.tvtime.app.ui.TitleViewModel
 
 /** Android TV: same screens as the phone, laid out for the remote. Back = the remote's Back button. */
@@ -21,14 +25,27 @@ fun TvApp(vm: AppViewModel, userId: String, email: String?) {
     val home by vm.home.collectAsStateWithLifecycle()
     val explore: ExploreViewModel = viewModel { ExploreViewModel(userId) }
     val onOpen: (String, Int) -> Unit = { type, id -> nav.navigate(if (type == "movie") "movie/$id" else "show/$id") }
+    val app = LocalContext.current.applicationContext
+    val profile: ProfileViewModel = viewModel { ProfileViewModel(userId, app) }
+    val pending by vm.pendingRoute.collectAsStateWithLifecycle()
+    val whatsNew by vm.whatsNew.collectAsStateWithLifecycle()
+
+    LaunchedEffect(pending) {
+        val r = pending ?: return@LaunchedEffect
+        if (r != "home") nav.navigate(r) { launchSingleTop = true }
+        vm.routeHandled()
+    }
+    if (whatsNew) WhatsNewDialog(onClose = vm::markWhatsNewSeen)
 
     MaterialTheme(colorScheme = tvScheme) {
         NavHost(nav, startDestination = "home") {
             composable("home") {
-                TvHome(home, email, onOpen = onOpen, onExplore = { nav.navigate("explore") }, onSearch = { nav.navigate("search") })
+                TvHome(home, onOpen = onOpen, onNavigate = { nav.navigate(it) { launchSingleTop = true } })
             }
             composable("explore") { TvExplore(explore, onOpen) }
             composable("search") { TvSearch(explore, onOpen) }
+            composable("upcoming") { TvUpcoming(profile, onOpen) }
+            composable("profile") { TvProfile(profile, email) }
             composable("show/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 val id = e.arguments!!.getInt("id")
                 TvTitle(viewModel { TitleViewModel(userId, "tv", id, vm::refresh) })

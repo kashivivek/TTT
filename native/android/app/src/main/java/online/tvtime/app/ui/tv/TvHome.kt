@@ -57,8 +57,7 @@ internal data class TvTile(val key: String, val title: String, val subtitle: Str
 
 /** 10-foot home for Android TV: rows of large focusable cards, driven by the D-pad. */
 @Composable
-fun TvHome(state: HomeState, email: String?, onOpen: (String, Int) -> Unit, onExplore: () -> Unit, onSearch: () -> Unit) {
-    val scope = rememberCoroutineScope()
+fun TvHome(state: HomeState, onOpen: (String, Int) -> Unit, onNavigate: (String) -> Unit) {
     MaterialTheme(colorScheme = tvScheme) {
         val rows = buildList {
             if (state.upNext.isNotEmpty()) add("Up next" to state.upNext.map { TvTile("t${it.tmdbId}", it.name, it.subtitle, Backend.image(it.backdropPath), false, "tv", it.tmdbId) })
@@ -75,10 +74,9 @@ fun TvHome(state: HomeState, email: String?, onOpen: (String, Int) -> Unit, onEx
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("TTT", color = TttColors.Yellow, fontSize = 36.sp, fontWeight = FontWeight.Black)
                     Spacer(Modifier.weight(1f))
-                    Button(onClick = onSearch, modifier = Modifier.padding(end = 12.dp)) { Text("Search") }
-                    Button(onClick = onExplore, modifier = Modifier.padding(end = 24.dp)) { Text("Explore") }
-                    email?.let { Text(it, color = TttColors.Muted, modifier = Modifier.padding(end = 16.dp)) }
-                    OutlinedButton(onClick = { scope.launch { AuthRepo.signOut() } }) { Text("Sign out") }
+                    listOf("search" to "Search", "explore" to "Explore", "upcoming" to "Upcoming", "profile" to "Profile").forEach { (route, label) ->
+                        Button(onClick = { onNavigate(route) }, modifier = Modifier.padding(start = 12.dp)) { Text(label) }
+                    }
                 }
             }
             if (state.loading && rows.isEmpty()) item { Text("Loading…", color = TttColors.Muted) }
