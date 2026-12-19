@@ -36,6 +36,8 @@ import androidx.navigation.navArgument
 import online.tvtime.app.ui.AppViewModel
 import online.tvtime.app.ui.ExploreViewModel
 import online.tvtime.app.ui.ProfileViewModel
+import online.tvtime.app.ui.TriviaPlayViewModel
+import online.tvtime.app.data.ProfileRepo
 import online.tvtime.app.ui.WhatsNewDialog
 import online.tvtime.app.ui.TitleViewModel
 import online.tvtime.app.ui.TttColors
@@ -76,7 +78,7 @@ fun PhoneApp(vm: AppViewModel, userId: String, email: String?) {
     // tvtime.online links and tapped notifications
     LaunchedEffect(pending) {
         val r = pending ?: return@LaunchedEffect
-        if (tabs.any { it.route == r }) nav.openTab(r) else nav.navigate(r)
+        runCatching { if (tabs.any { it.route == r }) nav.openTab(r) else nav.navigate(r) }
         vm.routeHandled()
     }
     if (whatsNew) WhatsNewDialog(onClose = vm::markWhatsNewSeen)
@@ -110,7 +112,15 @@ fun PhoneApp(vm: AppViewModel, userId: String, email: String?) {
             composable("home") { PhoneHome(home, onRefresh = vm::refresh, onOpen = onOpen, onProfile = { nav.openTab("profile") }) }
             composable("upcoming") { PhoneUpcoming(profile, onOpen) }
             composable("profile") { PhoneProfile(profile, email, onOpen) }
-            composable("explore") { PhoneExplore(explore, onOpen) }
+            composable("explore") { PhoneExplore(explore, onOpen, onTrivia = { nav.navigate("play") }) }
+            composable(
+                "play?code={code}",
+                arguments = listOf(navArgument("code") { type = NavType.StringType; nullable = true; defaultValue = null }),
+            ) { e ->
+                val code = e.arguments?.getString("code")
+                val play: TriviaPlayViewModel = viewModel { TriviaPlayViewModel(app, code, ProfileRepo.displayName()) }
+                PhoneTriviaPlay(play, onBack = { nav.popBackStack() })
+            }
             composable("search") { PhoneSearch(explore, onOpen) }
             composable("show/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 val id = e.arguments!!.getInt("id")

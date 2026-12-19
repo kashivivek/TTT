@@ -12,9 +12,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.tv.material3.MaterialTheme
+import online.tvtime.app.data.WatchNext
 import online.tvtime.app.ui.AppViewModel
 import online.tvtime.app.ui.ExploreViewModel
 import online.tvtime.app.ui.ProfileViewModel
+import online.tvtime.app.ui.TriviaHostViewModel
 import online.tvtime.app.ui.WhatsNewDialog
 import online.tvtime.app.ui.TitleViewModel
 
@@ -32,10 +34,15 @@ fun TvApp(vm: AppViewModel, userId: String, email: String?) {
 
     LaunchedEffect(pending) {
         val r = pending ?: return@LaunchedEffect
-        if (r != "home") nav.navigate(r) { launchSingleTop = true }
+        // Phone-only routes (play) have no TV screen; runCatching skips them.
+        if (r != "home") runCatching { nav.navigate(r) { launchSingleTop = true } }
         vm.routeHandled()
     }
     if (whatsNew) WhatsNewDialog(onClose = vm::markWhatsNewSeen)
+    // Keep the TV home screen's "Continue watching" row in step with Up next.
+    LaunchedEffect(home.loading, home.tracked) {
+        if (!home.loading) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { WatchNext.sync(app, home.upNext) }
+    }
 
     MaterialTheme(colorScheme = tvScheme) {
         NavHost(nav, startDestination = "home") {
@@ -46,6 +53,7 @@ fun TvApp(vm: AppViewModel, userId: String, email: String?) {
             composable("search") { TvSearch(explore, onOpen) }
             composable("upcoming") { TvUpcoming(profile, onOpen) }
             composable("profile") { TvProfile(profile, email) }
+            composable("party") { TvTrivia(viewModel { TriviaHostViewModel(userId, "tv") }) }
             composable("show/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 val id = e.arguments!!.getInt("id")
                 TvTitle(viewModel { TitleViewModel(userId, "tv", id, vm::refresh) })

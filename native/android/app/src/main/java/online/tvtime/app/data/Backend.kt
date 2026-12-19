@@ -5,6 +5,7 @@ import io.github.jan.supabase.auth.FlowType
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.realtime.Realtime
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.request.get
@@ -35,6 +36,7 @@ object Backend {
             flowType = FlowType.IMPLICIT
         }
         install(Postgrest)
+        install(Realtime) // Trivia Party rooms (same channels as the website)
     }
 
     val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
@@ -71,4 +73,4 @@ object Backend {
         path?.let { "https://image.tmdb.org/t/p/$size$it" }
 }
 
-class ApiException(val status: Int, body: String) : Exception("HTTP $status: ${body.take(200)}")
+class ApiException(val status: Int, val body: String) : Exception("HTTP $status: ${body.take(200)}")

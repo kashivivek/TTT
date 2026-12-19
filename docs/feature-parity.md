@@ -6,7 +6,8 @@ so the apps only display it.
 
 Ported logic that must stay in step with the web: `native/android/.../data/Progress.kt` ↔ `src/lib/progress.ts`,
 `data/Streaming.kt` ↔ `src/lib/streaming-links.ts`, `ExploreRepo.suggestForMe` ↔ `handleSuggestMe` in the dashboard,
-`ui/Links.kt` ↔ `appPath()` in `src/lib/app-routes.ts`, `ProfileRepo.calendar` ↔ `src/app/calendar/page.tsx`.
+`ui/Links.kt` ↔ `appPath()` in `src/lib/app-routes.ts`, `ProfileRepo.calendar` ↔ `src/app/calendar/page.tsx`,
+`data/Trivia.kt` + `ui/Trivia*ViewModel.kt` ↔ `src/lib/trivia/*`, `src/app/party`, `src/app/play` (same Realtime messages: native and web players and hosts mix in one game).
 
 Legend: ✅ done · 🚧 in progress · ⬜ todo · n/a not applicable
 
@@ -33,10 +34,10 @@ Legend: ✅ done · 🚧 in progress · ⬜ todo · n/a not applicable
 | Push notifications (new episodes) + email digest toggle | ✅ | ✅ (needs `google-services.json` in the build) | n/a (set on phone) | ⬜ |
 | Open tvtime.online links in the app | n/a | ✅ | ✅ | ⬜ |
 | Open streaming apps (Where to watch) | ✅ | ✅ | ✅ | ⬜ |
-| Google TV "Watch Next" row | n/a | n/a | ⬜ | n/a |
-| Trivia Party: join on phone (/play) | ✅ | ⬜ (Explore links to the website) | n/a | ⬜ |
-| Trivia Party: host on TV (/party) | ✅ | ⬜ | ⬜ | ⬜ |
-| AI custom quiz | ✅ | ⬜ | ⬜ | ⬜ |
+| Google TV "Watch Next" row | n/a | n/a | ✅ | n/a |
+| Trivia Party: join on phone (/play) | ✅ | ✅ (also opens from the QR / tvtime.online/play links) | n/a | ⬜ |
+| Trivia Party: host on TV (/party) | ✅ | n/a (phone opens the website to host) | ✅ | ⬜ |
+| AI custom quiz | ✅ | n/a (hosting only) | ✅ | ⬜ |
 | TTT Plus labels | ✅ | ⬜ | ⬜ | ⬜ |
 | What's new popup | ✅ | ✅ (own key `last_seen_native_whats_new`) | ✅ | ⬜ |
 | Import (Netflix/TV Time CSV) | ✅ | n/a (web) | n/a | n/a |

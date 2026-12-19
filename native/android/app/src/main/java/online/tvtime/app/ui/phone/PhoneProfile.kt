@@ -144,6 +144,11 @@ fun PhoneProfile(vm: ProfileViewModel, email: String?, onOpen: (String, Int) -> 
                             }
                         }
                     }
+                    if (s.pushAvailable && s.pushAlerts) {
+                        androidx.compose.material3.TextButton(onClick = vm::sendTestPush, enabled = !s.busy, modifier = Modifier.padding(start = 8.dp)) {
+                            Text("Send test notification", color = TttColors.Yellow)
+                        }
+                    }
                     ToggleRow("Email digest", "One email on days your shows air", s.emailAlerts, !s.busy) { vm.setEmailAlerts(it) }
                 }
                 item { SectionTitle("More") }

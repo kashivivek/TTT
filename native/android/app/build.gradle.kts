@@ -105,6 +105,9 @@ dependencies {
     implementation(platform(libs.supabase.bom))
     implementation(libs.supabase.auth)
     implementation(libs.supabase.postgrest)
+    implementation(libs.supabase.realtime)
+    implementation(libs.zxing.core)
+    implementation(libs.tvprovider)
     implementation(libs.ktor.okhttp)
 
     implementation(platform(libs.firebase.bom))

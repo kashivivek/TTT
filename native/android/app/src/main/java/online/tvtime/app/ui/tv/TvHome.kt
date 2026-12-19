@@ -74,7 +74,7 @@ fun TvHome(state: HomeState, onOpen: (String, Int) -> Unit, onNavigate: (String)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("TTT", color = TttColors.Yellow, fontSize = 36.sp, fontWeight = FontWeight.Black)
                     Spacer(Modifier.weight(1f))
-                    listOf("search" to "Search", "explore" to "Explore", "upcoming" to "Upcoming", "profile" to "Profile").forEach { (route, label) ->
+                    listOf("party" to "🎮 Trivia Party", "search" to "Search", "explore" to "Explore", "upcoming" to "Upcoming", "profile" to "Profile").forEach { (route, label) ->
                         Button(onClick = { onNavigate(route) }, modifier = Modifier.padding(start = 12.dp)) { Text(label) }
                     }
                 }

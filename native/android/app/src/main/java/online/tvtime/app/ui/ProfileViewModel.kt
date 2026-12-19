@@ -84,6 +84,14 @@ class ProfileViewModel(private val userId: String, private val app: Context) : V
         _state.update { it.copy(pushAlerts = on) }
     }
 
+    /** Same as the web's test button: /api/push/test sends to this user's devices. */
+    fun sendTestPush() = write {
+        val res = runCatching { online.tvtime.app.data.Backend.apiPost("/api/push/test", "{}") }
+        _state.update {
+            it.copy(message = if (res.isSuccess) "Test notification sent." else "No device received it. Turn push off and on, then retry.")
+        }
+    }
+
     fun permissionDenied() {
         _state.update { it.copy(message = "Notifications are blocked. Allow them for TTT in Android settings.") }
     }

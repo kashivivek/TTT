@@ -18,6 +18,7 @@ object Links {
             "shows", "show" -> id?.let { "show/$it" }
             "movies", "movie" -> id?.let { "movie/$it" }
             "calendar" -> "upcoming"
+            "play" -> uri.getQueryParameter("code")?.let { "play?code=${it.filter(Char::isLetter).take(4)}" } ?: "play"
             "profile" -> "profile"
             "dashboard" -> when (uri.getQueryParameter("tab")) {
                 "explore" -> "explore"

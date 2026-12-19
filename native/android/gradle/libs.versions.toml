@@ -38,6 +38,9 @@ coil-network = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = 
 supabase-bom = { module = "io.github.jan-tennert.supabase:bom", version.ref = "supabase" }
 supabase-auth = { module = "io.github.jan-tennert.supabase:auth-kt" }
 supabase-postgrest = { module = "io.github.jan-tennert.supabase:postgrest-kt" }
+supabase-realtime = { module = "io.github.jan-tennert.supabase:realtime-kt" }
+zxing-core = { module = "com.google.zxing:core", version = "3.5.3" }
+tvprovider = { module = "androidx.tvprovider:tvprovider", version = "1.1.0" }
 ktor-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }

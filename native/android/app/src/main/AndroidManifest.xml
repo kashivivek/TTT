@@ -70,7 +70,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="tvtime.online" />
-                <!-- Only pages the app has; everything else (/party, /privacy, ...) stays in the browser. -->
+                <!-- Only pages the app has; everything else (/party, /privacy, ...) stays in the browser,
+                     so the app can still open those in the browser without looping back here. -->
                 <data android:pathPrefix="/shows/" />
                 <data android:pathPrefix="/movies/" />
                 <data android:path="/show" />
@@ -78,6 +79,7 @@
                 <data android:path="/calendar" />
                 <data android:path="/profile" />
                 <data android:path="/dashboard" />
+                <data android:path="/play" />
             </intent-filter>
         </activity>
 

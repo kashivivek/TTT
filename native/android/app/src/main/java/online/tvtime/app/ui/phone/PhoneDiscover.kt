@@ -118,7 +118,7 @@ fun PhoneSearch(vm: ExploreViewModel, onOpen: (String, Int) -> Unit) {
 }
 
 @Composable
-fun PhoneExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit) {
+fun PhoneExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit, onTrivia: () -> Unit) {
     val s by vm.explore.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -134,19 +134,19 @@ fun PhoneExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Text("Explore", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
         }
-        // Trivia Party opens the website until the native version ships (phase 4).
+        // Trivia Party: join a game from the phone (the TV app or tvtime.online/party hosts).
         item(span = { GridItemSpan(maxLineSpan) }) {
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(TttColors.Card)
                     .border(1.dp, TttColors.Yellow.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
-                    .clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("${Backend.SITE_URL}/party"))) }
+                    .clickable(onClick = onTrivia)
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("🎮", style = MaterialTheme.typography.headlineMedium)
                 Column(Modifier.padding(start = 14.dp).weight(1f)) {
                     Text("Trivia Party", fontWeight = FontWeight.Bold)
-                    Text("Play a movie and TV quiz on your TV. Friends join with their phones.", style = MaterialTheme.typography.bodySmall, color = TttColors.Muted)
+                    Text("Join a movie and TV quiz on the TV with the room code.", style = MaterialTheme.typography.bodySmall, color = TttColors.Muted)
                 }
                 Text("→", color = TttColors.Yellow)
             }
