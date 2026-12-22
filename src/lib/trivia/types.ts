@@ -1,3 +1,4 @@
+// Native Android mirror: native/android/.../data/Trivia.kt (keep messages and field names in step).
 export type PackId = "custom" | "trending" | "doomsday" | "dune" | "bollywood" | "sitcoms" | "marvel" | "watchlist";
 
 export interface Pack {

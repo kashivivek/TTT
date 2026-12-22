@@ -1,3 +1,4 @@
+// Native Android mirror: native/android/.../data/Extras.kt (Plus wording).
 // TTT Plus: features we plan to charge for later. Everything is open to all users during launch.
 // Change the wording here only; every Plus chip, sheet and card reads from this file.
 export const PLUS = {

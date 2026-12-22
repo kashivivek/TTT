@@ -1,0 +1,75 @@
+# Xcode project for the native TTT iPhone app (SwiftUI).
+# The .xcodeproj is generated, not committed:  brew install xcodegen && xcodegen   (run in native/ios)
+# See docs/native-release.md for the full build and App Store steps.
+name: TTT
+options:
+  bundleIdPrefix: online.tvtime
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Config.xcconfig
+  Release: Config/Config.xcconfig
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: "2.24.0"
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "11.6.0"
+targets:
+  TTT:
+    type: application
+    platform: iOS
+    sources:
+      - path: TTT
+    resources:
+      - path: TTT/Resources
+    info:
+      path: TTT/Info.plist
+      properties:
+        CFBundleDisplayName: TTT
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIUserInterfaceStyle: Dark
+        UIBackgroundModes: [remote-notification]
+        ITSAppUsesNonExemptEncryption: false
+        FirebaseAppDelegateProxyEnabled: false
+        # Read by Config.swift. Values come from Config/Config.xcconfig (generated from .env.local by scripts/make-config.sh).
+        TTTSupabaseURL: $(TTT_SUPABASE_URL)
+        TTTSupabaseAnonKey: $(TTT_SUPABASE_ANON_KEY)
+        TTTSiteURL: $(TTT_SITE_URL)
+        CFBundleURLTypes:
+          - CFBundleURLName: online.tvtime.app.auth
+            CFBundleURLSchemes: [tttapp]
+        LSApplicationQueriesSchemes: [nflx, primevideo, disneyplus, hulu, hbomax, max, videos, youtube, paramountplus, peacock, crunchyroll, tubi]
+    entitlements:
+      path: TTT/TTT.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        aps-environment: development
+        com.apple.developer.associated-domains: [applinks:tvtime.online]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: online.tvtime.app
+        PRODUCT_NAME: TTT
+        MARKETING_VERSION: "2.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.10"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(TTT_APPLE_TEAM_ID)
+        ENABLE_PREVIEWS: true
+    dependencies:
+      - package: Supabase
+        product: Supabase
+      - package: Firebase
+        product: FirebaseMessaging

@@ -6,6 +6,7 @@ Read [README.md](README.md) → "For agents (read first)" before doing anything.
 - Next.js 15 / React 19 / Tailwind, Supabase (migrations in `supabase/migrations/`), hosted on Vercel (`main` auto-deploys, cron in `vercel.json`).
 - Capacitor 8 wraps the web app: Android (`online.tvtime.app`, Play production, live 1.3 / code 4), Android TV, iOS (not shipped).
 - A feature must work on: web, Android phone, Android TV. Check iOS does not break.
+- Native apps are being built (Kotlin/Compose in `native/android` for phone + TV; SwiftUI iOS next). Until they replace `/android`, the Capacitor app stays live. Every feature updates [docs/feature-parity.md](docs/feature-parity.md) in the same branch; it ships when all applicable columns are done. Keep business logic on the server (Supabase / API routes), not in the apps.
 
 ## Working from the phone
 - A phone idea gets a 4-bullet spec (Goal, UI/UX flow, Files affected, Verification). Then wait for "go".

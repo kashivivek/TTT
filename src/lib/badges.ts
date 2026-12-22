@@ -1,3 +1,4 @@
+// Native Android mirror: native/android/.../data/Insights.kt (keep badge names, order and rules in step).
 export interface BadgeStats {
   episodes: number;
   movies: number;

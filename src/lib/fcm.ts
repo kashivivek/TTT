@@ -72,6 +72,7 @@ export async function sendFcm(
           notification: { title: message.title, body: message.body },
           data: { url: message.url },
           android: { priority: "HIGH", notification: { icon: "ic_stat_notify", color: "#FFD200" } },
+          apns: { payload: { aps: { sound: "default" } } },
         },
       }),
     });
