@@ -88,7 +88,10 @@ private fun Setup(vm: TriviaHostViewModel, ui: HostUi) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Trivia Party", fontSize = 40.sp, fontWeight = FontWeight.Black, color = TttColors.Text)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Text("Trivia Party", fontSize = 40.sp, fontWeight = FontWeight.Black, color = TttColors.Text)
+                        TvPlusChip()
+                    }
                     Text("Friends join with their phones by scanning a code. No app needed to play.", color = TttColors.Muted, fontSize = 18.sp)
                 }
                 Button(onClick = vm::createRoom, enabled = ui.stage != "loading", modifier = Modifier.focusRequester(start)) {

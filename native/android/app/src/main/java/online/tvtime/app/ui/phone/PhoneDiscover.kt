@@ -145,7 +145,11 @@ fun PhoneExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit, onTrivia: 
             ) {
                 Text("🎮", style = MaterialTheme.typography.headlineMedium)
                 Column(Modifier.padding(start = 14.dp).weight(1f)) {
-                    Text("Trivia Party", fontWeight = FontWeight.Bold)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Trivia Party", fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.width(8.dp))
+                        PlusChip(compact = true)
+                    }
                     Text("Join a movie and TV quiz on the TV with the room code.", style = MaterialTheme.typography.bodySmall, color = TttColors.Muted)
                 }
                 Text("→", color = TttColors.Yellow)
@@ -158,7 +162,8 @@ fun PhoneExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit, onTrivia: 
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.AutoAwesome, null, tint = TttColors.Yellow, modifier = Modifier.size(20.dp))
-                    Text("TTT Suggestions", Modifier.padding(start = 8.dp), fontWeight = FontWeight.Bold)
+                    Text("TTT Suggestions", Modifier.padding(start = 8.dp, end = 8.dp), fontWeight = FontWeight.Bold)
+                    PlusChip()
                 }
                 Text("Ask for a mood, genre or vibe.", style = MaterialTheme.typography.bodySmall, color = TttColors.Muted)
                 OutlinedTextField(

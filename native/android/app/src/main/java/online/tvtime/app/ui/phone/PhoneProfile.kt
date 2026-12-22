@@ -114,6 +114,20 @@ fun PhoneProfile(vm: ProfileViewModel, email: String?, onOpen: (String, Int) -> 
                         }
                     } else StatsGrid(st)
                 }
+                s.insights?.let { ins ->
+                    item { Spacer(Modifier.height(12.dp)) }
+                    item { InsightsCards(ins) { vm.recapShare()?.let { (text, url) -> shareRecap(context, text, url) } } }
+                    item { SectionTitle("Badges") }
+                    item { BadgesRow(ins) }
+                }
+                if (s.favourites.isNotEmpty()) {
+                    item { SectionTitle("Favourites") }
+                    item { SavedRow(s.favourites, onOpen) }
+                }
+                if (s.reviews.isNotEmpty()) {
+                    item { SectionTitle("My reviews") }
+                    item { SavedRow(s.reviews, onOpen) }
+                }
                 if (s.history.isNotEmpty()) {
                     item { SectionTitle("Recently watched") }
                     item {

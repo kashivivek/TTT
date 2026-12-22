@@ -76,6 +76,10 @@ fun PhoneApp(vm: AppViewModel, userId: String, email: String?) {
     val whatsNew by vm.whatsNew.collectAsStateWithLifecycle()
 
     // tvtime.online links and tapped notifications
+    // Screen log for the admin console (same keys as the website).
+    LaunchedEffect(nav) {
+        nav.currentBackStackEntryFlow.collect { online.tvtime.app.data.Analytics.screen(it.destination.route, tv = false) }
+    }
     LaunchedEffect(pending) {
         val r = pending ?: return@LaunchedEffect
         runCatching { if (tabs.any { it.route == r }) nav.openTab(r) else nav.navigate(r) }

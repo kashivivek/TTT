@@ -1,3 +1,4 @@
+// Native Android mirror: native/android/.../data/Extras.kt (Analytics.pageKey uses the same screen keys).
 import { getSupabase } from "./supabase";
 import { appPlatform } from "./native";
 import { isTvMode } from "./tv";

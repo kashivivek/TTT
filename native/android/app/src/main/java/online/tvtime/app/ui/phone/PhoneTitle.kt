@@ -60,12 +60,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import online.tvtime.app.data.Backend
+import online.tvtime.app.data.Countries
 import online.tvtime.app.data.EpKey
 import online.tvtime.app.data.Episode
 import online.tvtime.app.data.Progress
@@ -80,6 +83,7 @@ fun PhoneTitle(vm: TitleViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     var confirmUntrack by remember { mutableStateOf(false) }
+    var pickCountry by remember { mutableStateOf(false) }
 
     LaunchedEffect(s.message) {
         s.message?.let { snackbar.showSnackbar(it); vm.dismissMessage() }
@@ -94,7 +98,7 @@ fun PhoneTitle(vm: TitleViewModel, onBack: () -> Unit) {
                     Text(s.error!!, color = TttColors.Muted)
                     TextButton(onClick = { vm.load() }) { Text("Try again", color = TttColors.Yellow) }
                 }
-            else -> TitleContent(s, vm, onUntrack = { confirmUntrack = true }, onProvider = { name ->
+            else -> TitleContent(s, vm, onUntrack = { confirmUntrack = true }, onCountry = { pickCountry = true }, onProvider = { name ->
                 Streaming.open(context, name, s.title, s.links, s.providers?.link, tv = false)
             })
         }
@@ -121,6 +125,9 @@ fun PhoneTitle(vm: TitleViewModel, onBack: () -> Unit) {
         )
     }
 
+    if (pickCountry) CountryPicker(vm.countryCodes, s.country, onPick = { vm.chooseCountry(it) }, onClose = { pickCountry = false })
+    s.emotionPrompt?.let { EmotionSheet { e -> vm.answerEmotion(e) } }
+
     s.earlierPrompt?.let { p ->
         AlertDialog(
             onDismissRequest = { vm.answerEarlier(null) },
@@ -133,7 +140,7 @@ fun PhoneTitle(vm: TitleViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-private fun TitleContent(s: TitleState, vm: TitleViewModel, onUntrack: () -> Unit, onProvider: (String) -> Unit) {
+private fun TitleContent(s: TitleState, vm: TitleViewModel, onUntrack: () -> Unit, onCountry: () -> Unit, onProvider: (String) -> Unit) {
     val isShow = s.show != null
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item { Header(s) }
@@ -166,6 +173,10 @@ private fun TitleContent(s: TitleState, vm: TitleViewModel, onUntrack: () -> Uni
                         }
                     }
                 }
+                IconButton(
+                    onClick = { vm.toggleFavourite() }, enabled = !s.busy,
+                    colors = IconButtonDefaults.iconButtonColors(containerColor = if (s.favourite) Color(0x33EF4444) else TttColors.Card),
+                ) { Text(if (s.favourite) "❤️" else "🤍", modifier = Modifier.semantics { contentDescription = if (s.favourite) "Remove from favourites" else "Add to favourites" }) }
             }
         }
 
@@ -174,7 +185,14 @@ private fun TitleContent(s: TitleState, vm: TitleViewModel, onUntrack: () -> Uni
         if (s.overview.isNotBlank()) item { Overview(s.overview) }
 
         if (s.providerList.isNotEmpty()) item {
-            SectionTitle("Where to watch" + (s.country?.let { " · $it" } ?: ""))
+            Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { SectionTitle("Where to watch") }
+                s.country?.let { c ->
+                    TextButton(onClick = onCountry, modifier = Modifier.padding(top = 10.dp)) {
+                        Text("${Countries.flag(c)} ${Countries.name(c)} ▾", color = TttColors.Text, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(s.providerList, key = { it.second.id }) { (tier, p) ->
                     Column(
@@ -233,6 +251,11 @@ private fun TitleContent(s: TitleState, vm: TitleViewModel, onUntrack: () -> Uni
                 }
             }
         }
+
+        item { SectionTitle("Your review") }
+        item { ReviewSection(s, vm) }
+        item { SectionTitle("Community") }
+        item { CommunitySection(s, vm, vm.userId) }
     }
 }
 

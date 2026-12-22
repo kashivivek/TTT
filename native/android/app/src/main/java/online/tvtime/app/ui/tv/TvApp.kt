@@ -32,6 +32,10 @@ fun TvApp(vm: AppViewModel, userId: String, email: String?) {
     val pending by vm.pendingRoute.collectAsStateWithLifecycle()
     val whatsNew by vm.whatsNew.collectAsStateWithLifecycle()
 
+    // Screen log for the admin console (same keys as the website).
+    LaunchedEffect(nav) {
+        nav.currentBackStackEntryFlow.collect { online.tvtime.app.data.Analytics.screen(it.destination.route, tv = true) }
+    }
     LaunchedEffect(pending) {
         val r = pending ?: return@LaunchedEffect
         // Phone-only routes (play) have no TV screen; runCatching skips them.
@@ -52,7 +56,7 @@ fun TvApp(vm: AppViewModel, userId: String, email: String?) {
             composable("explore") { TvExplore(explore, onOpen) }
             composable("search") { TvSearch(explore, onOpen) }
             composable("upcoming") { TvUpcoming(profile, onOpen) }
-            composable("profile") { TvProfile(profile, email) }
+            composable("profile") { TvProfile(profile, email, onOpen) }
             composable("party") { TvTrivia(viewModel { TriviaHostViewModel(userId, "tv") }) }
             composable("show/{id}", arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
                 val id = e.arguments!!.getInt("id")

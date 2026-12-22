@@ -96,7 +96,10 @@ fun TvExplore(vm: ExploreViewModel, onOpen: (String, Int) -> Unit) {
 
     PosterGrid(s.results.ifEmpty { s.trending }, onOpen) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text("Explore", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = TttColors.Text)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Text("Explore", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = TttColors.Text)
+                TvPlusChip()
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Button(onClick = { vm.suggestForMe() }, Modifier.focusRequester(first), enabled = !s.loading) { Text("✨ Suggest me something") }
                 OutlinedTextField(

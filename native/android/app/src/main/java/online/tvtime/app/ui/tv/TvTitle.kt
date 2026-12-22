@@ -66,6 +66,7 @@ fun TvTitle(vm: TitleViewModel) {
     val context = LocalContext.current
     val firstButton = remember { FocusRequester() }
     var confirmUntrack by remember { mutableStateOf(false) }
+    var pickCountry by remember { mutableStateOf(false) }
     val loaded = s.show != null || s.movie != null
 
     LaunchedEffect(loaded) { if (loaded) runCatching { firstButton.requestFocus() } }
@@ -94,8 +95,9 @@ fun TvTitle(vm: TitleViewModel) {
             item { Hero(s, vm, firstButton, onUntrack = { confirmUntrack = true }) }
 
             if (s.providerList.isNotEmpty()) item {
-                TvSection("Where to watch" + (s.country?.let { " · $it" } ?: "")) {
+                TvSection("Where to watch") {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 6.dp)) {
+                        item { TvCountryButton(s) { pickCountry = true } }
                         items(s.providerList, key = { it.second.id }) { (tier, p) ->
                             Button(onClick = { Streaming.open(context, p.name, s.title, s.links, s.providers?.link, tv = true) }) {
                                 AsyncImage(Backend.image(p.logoPath, "w92"), null, Modifier.size(28.dp).clip(RoundedCornerShape(6.dp)))
@@ -168,6 +170,9 @@ fun TvTitle(vm: TitleViewModel) {
                     }
                 }
             }
+
+            item { TvRatingSection(s, vm) }
+            item { TvCommunitySection(s, vm) }
         }
 
         s.message?.let {
@@ -187,6 +192,8 @@ fun TvTitle(vm: TitleViewModel) {
             dismissButton = { TextButton(onClick = { confirmUntrack = false }) { androidx.compose.material3.Text("Cancel") } },
         )
     }
+    if (pickCountry) TvCountryDialog(vm, s.country) { pickCountry = false }
+    s.emotionPrompt?.let { TvEmotionDialog { e -> vm.answerEmotion(e) } }
     s.earlierPrompt?.let { p ->
         AlertDialog(
             onDismissRequest = { vm.answerEarlier(null) },
@@ -239,6 +246,7 @@ private fun Hero(s: TitleState, vm: TitleViewModel, firstButton: FocusRequester,
                     Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text("Watched")
                 } else Button(onClick = { vm.toggleMovieWatched() }, enabled = !s.busy) { Text("Mark as watched") }
             }
+            OutlinedButton(onClick = { vm.toggleFavourite() }, enabled = !s.busy) { Text(if (s.favourite) "❤️ Favourite" else "🤍 Favourite") }
         }
     }
 }

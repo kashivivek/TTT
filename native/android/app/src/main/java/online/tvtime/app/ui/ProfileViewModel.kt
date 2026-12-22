@@ -12,6 +12,10 @@ import kotlinx.coroutines.launch
 import online.tvtime.app.data.AuthRepo
 import online.tvtime.app.data.CalendarData
 import online.tvtime.app.data.HistoryItem
+import online.tvtime.app.data.Insights
+import online.tvtime.app.data.InsightsData
+import online.tvtime.app.data.SavedTitle
+import online.tvtime.app.data.SocialRepo
 import online.tvtime.app.data.ProfileRepo
 import online.tvtime.app.data.Push
 import online.tvtime.app.data.Stats
@@ -21,6 +25,9 @@ data class ProfileState(
     val name: String = "",
     val stats: Stats? = null,
     val history: List<HistoryItem> = emptyList(),
+    val insights: InsightsData? = null,
+    val favourites: List<SavedTitle> = emptyList(),
+    val reviews: List<SavedTitle> = emptyList(),
     val emailAlerts: Boolean = false,
     val pushAlerts: Boolean = false,
     val pushAvailable: Boolean = false,
@@ -43,18 +50,30 @@ class ProfileViewModel(private val userId: String, private val app: Context) : V
         loadCalendar()
     }
 
+    /** Share text + public /share/recap link (ProfileInsights.shareRecap on the web). */
+    fun recapShare(): Pair<String, String>? {
+        val i = _state.value.insights ?: return null
+        return Insights.recapText(i.recap) to Insights.recapUrl(_state.value.name, i.recap, i.streak.longest)
+    }
+
     fun load() {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, name = ProfileRepo.displayName(), pushAvailable = Push.available(app)) }
             val stats = async { runCatching { ProfileRepo.stats(userId) }.getOrNull() }
             val history = async { runCatching { ProfileRepo.recentHistory(userId) }.getOrDefault(emptyList()) }
             val prefs = async { runCatching { ProfileRepo.notificationPrefs(userId) }.getOrNull() }
+            val insights = async { runCatching { Insights.load(userId) }.getOrNull() }
+            val favourites = async { runCatching { SocialRepo.favourites(userId) }.getOrDefault(emptyList()) }
+            val reviews = async { runCatching { SocialRepo.reviews(userId) }.getOrDefault(emptyList()) }
             val p = prefs.await()
             _state.update {
                 it.copy(
                     loading = false,
                     stats = stats.await(),
                     history = history.await(),
+                    insights = insights.await(),
+                    favourites = favourites.await(),
+                    reviews = reviews.await(),
                     emailAlerts = p?.email == true,
                     pushAlerts = p?.push == true && Push.hasPermission(app),
                 )
