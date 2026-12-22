@@ -158,7 +158,7 @@ object SocialRepo {
 
     fun shouldAskEmotion(): Boolean {
         val until = db.auth.currentUserOrNull()?.userMetadata?.get("snooze_feedback_until")?.jsonPrimitive?.content
-        return until == null || runCatching { Instant.parse(until).isBefore(Instant.now()) }.getOrDefault(true)
+        return until == null || (Insights.parseTime(until)?.isBefore(Instant.now()) ?: true)
     }
 
     suspend fun setEmotion(userId: String, tmdbId: Int, season: Int, episode: Int, emotion: String) {

@@ -48,9 +48,13 @@ object Insights {
     private const val PAGE = 1000L
     private const val MAX_PAGES = 20
 
+    /** Postgres returns "2026-12-22T21:50:40.123+00:00"; Instant.parse on Android only accepts "Z". */
+    fun parseTime(t: String): Instant? =
+        runCatching { java.time.OffsetDateTime.parse(t).toInstant() }.getOrNull() ?: runCatching { Instant.parse(t) }.getOrNull()
+
     /** Current and longest run of consecutive local days with at least one watch (computeStreaks). */
     fun streaks(timestamps: List<String>, zone: ZoneId = ZoneId.systemDefault(), today: LocalDate = LocalDate.now(zone)): Streak {
-        val days = timestamps.mapNotNull { t -> runCatching { Instant.parse(t).atZone(zone).toLocalDate() }.getOrNull() }.toSet()
+        val days = timestamps.mapNotNull { t -> parseTime(t)?.atZone(zone)?.toLocalDate() }.toSet()
         if (days.isEmpty()) return Streak(0, 0)
         val sorted = days.sorted()
         var longest = 1
@@ -83,7 +87,7 @@ object Insights {
         }
 
         val streak = streaks(rows.mapNotNull { it.watchedAt }, zone, now)
-        val thisYear = rows.filter { r -> r.watchedAt?.let { runCatching { Instant.parse(it).atZone(zone).year }.getOrNull() } == now.year }
+        val thisYear = rows.filter { r -> r.watchedAt?.let { parseTime(it)?.atZone(zone)?.year } == now.year }
         val eps = thisYear.filter { it.mediaType == "tv" }
         val movies = thisYear.count { it.mediaType == "movie" }
         val topIds = eps.groupingBy { it.tmdbId }.eachCount().entries.sortedByDescending { it.value }.take(3).map { it.key }
