@@ -8,7 +8,7 @@ export interface PushMessage {
   url: string;
 }
 
-/** Sends a push to every device a user registered (web + Android). Returns how many were delivered. */
+/** Sends a push to every device a user registered (web, Android and iOS; iOS goes through FCM too). Returns how many were delivered. */
 export async function sendPushToUser(admin: SupabaseClient, userId: string, message: PushMessage): Promise<number> {
   // select("*") so this works whether or not the platform column exists
   const { data: subs } = await admin.from("push_subscriptions").select("*").eq("user_id", userId);
@@ -21,7 +21,7 @@ export async function sendPushToUser(admin: SupabaseClient, userId: string, mess
     if (platform === "web" && vapidConfigured()) {
       await admin.from("push_subscriptions").update({ last_payload: message }).eq("endpoint", sub.endpoint);
       result = await sendPush(sub.endpoint);
-    } else if (platform === "android" && fcmConfigured()) {
+    } else if ((platform === "android" || platform === "ios") && fcmConfigured()) {
       result = await sendFcm(sub.endpoint.split(":").slice(2).join(":"), message);
     }
 

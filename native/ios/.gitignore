@@ -1,0 +1,7 @@
+Config/Config.xcconfig
+TTT.xcodeproj/
+TTT/GoogleService-Info.plist
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/

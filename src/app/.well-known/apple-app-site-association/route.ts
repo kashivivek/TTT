@@ -9,7 +9,14 @@ export function GET() {
   return NextResponse.json(
     {
       applinks: {
-        details: [{ appIDs: [`${teamId}.online.tvtime.app`], components: [{ "/": "/*" }] }],
+        // Same paths as the Android App Links (native/android AndroidManifest.xml). Not /party: the app
+        // sends hosts to the website for it, so it must stay in the browser.
+        details: [
+          {
+            appIDs: [`${teamId}.online.tvtime.app`],
+            components: ["/shows/*", "/movies/*", "/show", "/movie", "/calendar", "/profile", "/dashboard", "/play"].map((p) => ({ "/": p })),
+          },
+        ],
       },
     },
     { headers: { "Cache-Control": "public, max-age=3600" } }
