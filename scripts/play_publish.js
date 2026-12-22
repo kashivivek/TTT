@@ -8,7 +8,8 @@ const { GoogleAuth } = require('google-auth-library');
 
 const PACKAGE = 'online.tvtime.app';
 const KEY = process.env.PLAY_KEY_FILE || path.join(os.homedir(), '.keys', 'niyan-play.json');
-const AAB = path.resolve(__dirname, '../android/app/build/outputs/bundle/release/app-release.aab');
+// AAB=<path> overrides; the native app builds to native/android/app/build/outputs/bundle/release/.
+const AAB = process.env.AAB ? path.resolve(process.env.AAB) : path.resolve(__dirname, '../android/app/build/outputs/bundle/release/app-release.aab');
 const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}`;
 const UPLOAD = `https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/${PACKAGE}`;
 
