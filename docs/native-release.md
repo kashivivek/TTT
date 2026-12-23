@@ -20,7 +20,7 @@ iOS builds run on **Xcode Cloud** (Apple's Macs, 25 free compute hours a month; 
 After one Mac session to create the workflow, the owner's PC starts builds, reads errors and ships to TestFlight
 and the App Store with `node scripts/asc.js` (App Store Connect API). Nobody needs the Mac again.
 
-### A. Friend: Apple accounts (any computer, about 20 min)
+### A. Owner: Apple accounts (any computer, signed in to the developer account, about 20 min)
 
 1. **developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → +** → App IDs → App.
    - Description `TTT`, Bundle ID **`online.tvtime.app`** (Explicit).
@@ -30,13 +30,13 @@ and the App Store with `node scripts/asc.js` (App Store Connect API). Nobody nee
 3. **Membership details**: note the **Team ID** (10 characters).
 4. **appstoreconnect.apple.com → Apps → + → New App**: iOS, name `TTT`, language English (U.S.),
    bundle ID `online.tvtime.app`, SKU `ttt-ios`, Full Access.
-5. **Users and Access → + (invite)**: the owner's email, role **Admin**. The owner can then see builds, TestFlight
-   and Xcode Cloud in the browser and test through TestFlight.
+5. **Users and Access → + (invite)**: the owner's own Apple ID email, role **Admin**, so the owner can sign in
+   without the friend's two-factor codes and test through TestFlight.
 6. **Users and Access → Integrations → App Store Connect API → Team Keys → +** (first time: "Request Access",
    accept): name `TTT owner PC`, access **Admin** → Generate → **Download API Key** (the `.p8`, only once).
    Note the **Key ID** and the **Issuer ID** shown above the table.
-7. Send the owner privately (AirDrop, USB stick or a private Drive folder; not chat or email):
-   both `.p8` files, and the Team ID, APNs Key ID, API Key ID and Issuer ID.
+7. Keep both `.p8` files private (they cannot be downloaded again): the APNs one goes to Firebase (B1),
+   the API one to `~/.keys` (B4). The Team ID, Key IDs and Issuer ID are not secret.
 
 ### B. Owner: dashboards and files (Windows PC)
 
