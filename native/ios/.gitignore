@@ -1,5 +1,5 @@
 Config/Config.xcconfig
-TTT.xcodeproj/
+# TTT.xcodeproj is committed (Xcode Cloud needs it and its Package.resolved); ci_scripts regenerates it per build.
 TTT/GoogleService-Info.plist
 build/
 DerivedData/
