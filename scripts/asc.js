@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // App Store Connect / Xcode Cloud from this PC (no Mac needed after the one-time workflow setup).
+//   node scripts/asc.js app                      check the key sees the TTT app record
 //   node scripts/asc.js products                 Xcode Cloud products and their workflows
 //   node scripts/asc.js build [branch]            start the iOS workflow on a branch (default main)
 //   node scripts/asc.js status [runNumber]        latest (or given) build: each step, errors with file:line
@@ -116,6 +117,10 @@ async function main() {
       for (const w of await all(`/v1/ciProducts/${p.id}/workflows?limit=50`))
         console.log(`  workflow "${w.attributes.name}" id=${w.id} enabled=${w.attributes.isEnabled}`);
     }
+  } else if (cmd === 'app') {
+    const apps = await call('GET', '/v1/apps?filter[bundleId]=online.tvtime.app');
+    if (!apps.data.length) console.log('No App Store Connect app with bundle ID online.tvtime.app');
+    for (const a of apps.data) console.log(`${a.attributes.name} (${a.attributes.bundleId}) id=${a.id} sku=${a.attributes.sku}`);
   } else if (cmd === 'build') {
     const branch = arg || 'main';
     const wf = await workflow();
