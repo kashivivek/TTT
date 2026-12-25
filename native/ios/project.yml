@@ -22,6 +22,8 @@ targets:
   TTT:
     type: application
     platform: iOS
+    # Shared scheme (xcshareddata) so Xcode Cloud can build it.
+    scheme: {}
     sources:
       - path: TTT
     resources:
