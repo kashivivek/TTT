@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { call, all, env } = require('./asc');
+const { call, all, env, token } = require('./asc');
 
 const APP = '6850987463';
 const LISTING = require(path.join(__dirname, '..', 'store-assets', 'app-store', 'listing.json'));
@@ -181,8 +181,22 @@ async function check() {
 
 async function submit() {
   const v = await editableVersion();
-  const sub = (await call('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
-  await call('POST', '/v1/reviewSubmissionItems', { data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } });
+  // Reuse a draft submission left by an earlier attempt (Apple allows only one open draft).
+  const drafts = (await call('GET', `/v1/apps/${APP}/reviewSubmissions?filter[platform]=IOS&filter[state]=READY_FOR_REVIEW&limit=5`)).data;
+  const sub = drafts[0] || (await call('POST', '/v1/reviewSubmissions', { data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: APP } } } } })).data;
+  const items = (await call('GET', `/v1/reviewSubmissions/${sub.id}/items`)).data;
+  if (!items.length) {
+    const res = await fetch('https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { type: 'reviewSubmissionItems', relationships: { reviewSubmission: { data: { type: 'reviewSubmissions', id: sub.id } }, appStoreVersion: { data: { type: 'appStoreVersions', id: v.id } } } } }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      const reasons = (body.errors || []).flatMap((e) => [e.detail, ...Object.values(e.meta?.associatedErrors || {}).flat().map((a) => `  - ${a.code}: ${a.detail}`)]);
+      throw new Error(`Apple refused the submission:\n${reasons.join('\n')}`);
+    }
+  }
   await patch('reviewSubmissions', sub.id, { submitted: true });
   console.log(`Version ${v.attributes.versionString} submitted for App Review.`);
 }
