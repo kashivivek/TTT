@@ -33,7 +33,7 @@ fi
 # App Store Connect rejects a repeated build number, so use Xcode Cloud's counter.
 sed -i '' "s/CURRENT_PROJECT_VERSION: \"[0-9]*\"/CURRENT_PROJECT_VERSION: \"${CI_BUILD_NUMBER:-1}\"/" project.yml
 
-# Keep the committed Swift package versions (Xcode Cloud does not resolve packages itself).
+# Keep the committed Swift package versions as the starting point.
 RESOLVED=TTT.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 KEEP="${TMPDIR:-/tmp}/ttt-Package.resolved"
 [ -f "$RESOLVED" ] && cp "$RESOLVED" "$KEEP"
@@ -42,4 +42,8 @@ brew install xcodegen
 xcodegen
 
 if [ -f "$KEEP" ]; then mkdir -p "$(dirname "$RESOLVED")"; cp "$KEEP" "$RESOLVED"; fi
+
+# Xcode Cloud refuses to resolve packages itself and fails if Package.resolved is missing a dependency,
+# so bring it up to date here (no-op when it already matches).
+xcodebuild -resolvePackageDependencies -project TTT.xcodeproj -scheme TTT | tail -5
 echo "Project generated (build ${CI_BUILD_NUMBER:-local})"

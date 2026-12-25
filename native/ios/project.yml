@@ -26,8 +26,6 @@ targets:
     scheme: {}
     sources:
       - path: TTT
-    resources:
-      - path: TTT/Resources
     info:
       path: TTT/Info.plist
       properties:
