@@ -11,7 +11,7 @@
 //   (wait does this by itself after a successful build, once Apple has processed the upload)
 // Credentials: ASC_KEY_ID and ASC_ISSUER_ID in .env.local; the key at ~/.keys/AuthKey_<ASC_KEY_ID>.p8
 // (or ASC_KEY_PATH). Optional: ASC_WORKFLOW_ID when the product has more than one workflow.
-// Never prints the key.
+// Never prints the key. App Store listing and submission: scripts/asc-store.js.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -196,4 +196,5 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+module.exports = { call, all, env, distribute };

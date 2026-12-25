@@ -1,0 +1,15 @@
+{
+  "_comment": "App Store listing for the iPhone app. Applied with: node scripts/asc.js listing. Keep in step with the Play listing; brand is TTT.",
+  "name": "TTT: TV Show Tracker",
+  "subtitle": "Track shows, movies & episodes",
+  "keywords": "tv tracker,episode,watchlist,series,movies,binge,streaming,calendar,reminder,trivia,next episode",
+  "promotionalText": "New: Trivia Party. Host a movie and TV quiz on your TV and play along from your phone with friends.",
+  "description": "TTT keeps track of every show and movie you watch, tells you what's next, and lets you know the moment a new episode drops.\n\nTRACK EVERYTHING\n• Mark episodes watched with one tap, or a whole season at once\n• Up next shows exactly where you left off in every series\n• Keep a list of movies to watch and the ones you've seen\n\nNEVER MISS AN EPISODE\n• Upcoming calendar of new episodes from the shows you follow\n• Push notifications and an optional email digest on air days\n\nWHERE TO WATCH\n• See which streaming services carry a title in your country, and open it in the app with a tap\n\nDISCOVER\n• Trending shows and movies every week\n• TTT Suggestions: describe a mood or vibe and get picks, or get picks based on what you watch\n\nYOUR STATS\n• Total TV and movie time, watch streaks and badges\n• Your year so far, ready to share\n\nCOMMUNITY\n• Rate and review shows and movies\n• Read and react to comments from other viewers\n\nTRIVIA PARTY\n• Host a quiz on a TV or laptop at tvtime.online/party and join from your iPhone with a 4-letter code\n\nYour library syncs with the TTT website and the Android and Android TV apps, so you can pick up on any screen.\n\nTTT uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.",
+  "supportUrl": "https://tvtime.online/contact",
+  "marketingUrl": "https://tvtime.online",
+  "privacyPolicyUrl": "https://tvtime.online/privacy",
+  "copyright": "2026 TTT",
+  "primaryCategory": "ENTERTAINMENT",
+  "secondaryCategory": "LIFESTYLE",
+  "reviewNotes": "Sign in with the demo account below (email + password on the first screen). Sign in with Apple and Google are also offered.\n\nAccount deletion: Profile tab > Delete my account.\nTrivia Party: the iPhone joins a game hosted on a TV or computer at https://tvtime.online/party (open it in a desktop browser, start a game, then Explore > Trivia Party on the iPhone and enter the 4-letter code).\nTTT Plus labels mark features that are free during launch; there are no in-app purchases.\nShow and movie data comes from TMDB under its API terms."
+}
