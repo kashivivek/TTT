@@ -7,6 +7,8 @@
 //   node scripts/asc.js wait [runNumber]          poll every 60 s until the build finishes, then print status
 //   node scripts/asc.js logs <runNumber> [dir]    download the log bundles
 //   node scripts/asc.js testflight                recent uploaded builds and their processing state
+//   node scripts/asc.js distribute [buildNumber]  add a build (default newest) to the internal TestFlight group "Team"
+//   (wait does this by itself after a successful build, once Apple has processed the upload)
 // Credentials: ASC_KEY_ID and ASC_ISSUER_ID in .env.local; the key at ~/.keys/AuthKey_<ASC_KEY_ID>.p8
 // (or ASC_KEY_PATH). Optional: ASC_WORKFLOW_ID when the product has more than one workflow.
 // Never prints the key.
@@ -87,6 +89,22 @@ async function run(number) {
   return found;
 }
 
+async function distribute(buildNumber, { waitForProcessing = false } = {}) {
+  const appId = (await call('GET', `/v1/ciProducts/${(await product()).id}/app`)).data.id;
+  const group = (await all(`/v1/apps/${appId}/betaGroups?limit=50`)).find((g) => g.attributes.name === 'Team');
+  if (!group) return console.log('No TestFlight group "Team"; skipping distribution.');
+  for (let tries = 0; ; tries++) {
+    const q = buildNumber ? `&filter[version]=${buildNumber}` : '';
+    const b = (await call('GET', `/v1/builds?filter[app]=${appId}${q}&sort=-uploadedDate&limit=1`)).data[0];
+    if (b && b.attributes.processingState === 'VALID') {
+      await call('POST', `/v1/betaGroups/${group.id}/relationships/builds`, { data: [{ type: 'builds', id: b.id }] });
+      return console.log(`Build ${b.attributes.version} is in TestFlight group "Team" (testers get it in the TestFlight app).`);
+    }
+    if (!waitForProcessing || tries >= 40) return console.log(b ? `Build ${b.attributes.version} is ${b.attributes.processingState}; run distribute again later.` : 'Build not uploaded yet; run distribute again later.');
+    await new Promise((ok) => setTimeout(ok, 60000));
+  }
+}
+
 function done(r) { return r.attributes.executionProgress === 'COMPLETE'; }
 
 async function printStatus(r) {
@@ -148,6 +166,7 @@ async function main() {
       r = (await call('GET', `/v1/ciBuildRuns/${r.id}`)).data;
     }
     await printStatus(r);
+    if (r.attributes.completionStatus === 'SUCCEEDED') await distribute(null, { waitForProcessing: true });
   } else if (cmd === 'logs') {
     if (!arg) throw new Error('Usage: node scripts/asc.js logs <runNumber> [dir]');
     const r = await run(arg);
@@ -162,6 +181,8 @@ async function main() {
         console.log(`Saved ${file}`);
       }
     }
+  } else if (cmd === 'distribute') {
+    await distribute(arg);
   } else if (cmd === 'testflight') {
     const p = await call('GET', `/v1/ciProducts/${(await product()).id}/app`);
     const builds = await call('GET', `/v1/builds?filter[app]=${p.data.id}&sort=-uploadedDate&limit=10&include=preReleaseVersion`);
