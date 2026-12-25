@@ -1,0 +1,498 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AF9A4FECF7CD11005B90026 /* SocialViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE7DE75E7ECD5CA43727BC2A /* SocialViews.swift */; };
+		0DA49770071228AABA45EAF7 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 628B5F03A38A972F9577383A /* Models.swift */; };
+		0E7C60CD427B4BB8B0FE96A4 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842BBF2D22DAA6428CAB50DA /* TitleView.swift */; };
+		111FEB2D9221525353D11C4C /* Trivia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183CF77C402A3F3DFD27A514 /* Trivia.swift */; };
+		18A73C9ECA1B39D69E09D115 /* SocialRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88BB1216529660A3CDDD08EF /* SocialRepo.swift */; };
+		1B9DEF45166EB40ACC039BDA /* TTTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9194D9E3DC5DCFFBB035A5A1 /* TTTApp.swift */; };
+		2DF633922CC30CF023D59215 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC008D70533D480984EC9D44 /* RootView.swift */; };
+		35358A72C885EEB6377A0704 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 313ADAB20940A1056DFE8120 /* Extras.swift */; };
+		365F7271D20B72576AF89D33 /* ProfileRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F534E512DE4DA2ABC7952EF /* ProfileRepo.swift */; };
+		494BD8E1B3497927571A2B29 /* TitleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572D66A4BA41E4F55A4AD129 /* TitleModel.swift */; };
+		4FE5C336537B4057C5080B55 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F79C5D77F6248CF476A975C8 /* Assets.xcassets */; };
+		5DF8FC2E6A74CEBDEC54F1BF /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0609D0CEAC1E00DEC1BF351E /* ExploreView.swift */; };
+		70921CED5B1F4F173AC79E4F /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4124BF62CB16B7D7B3C34FAC /* AuthView.swift */; };
+		879446F9B620221079848FBB /* TitleRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA3AB7E795160DC45424B6A /* TitleRepo.swift */; };
+		8B82527B73B233A94DF0CC9D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DF2023E41AF4568D05DC3AFC /* GoogleService-Info.plist */; };
+		AF41C60AEDAC7A689EBE2A8F /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D83290BA52B572B62793B1 /* ProfileView.swift */; };
+		AFC723DDC0E67400B666776D /* TriviaJoinView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFD54600DC23B9A8C8500A0F /* TriviaJoinView.swift */; };
+		B0D08865C77DDD928E84F050 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D135CF56573CE6B18FE4DAE5 /* AppDelegate.swift */; };
+		BAF14B6D254FA141C4BECD4F /* Insights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D8CC91AD7AEE1532EFDB1 /* Insights.swift */; };
+		BB1869FCFCE7F12687496956 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 4854A1B76E2F2B39AFC18800 /* FirebaseMessaging */; };
+		BE587A8A0CAFFB0E9BAA4D55 /* AuthRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00BDE2B135D4E082E3BA8732 /* AuthRepo.swift */; };
+		C28241F484A3385EDF321D81 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1550530D0797A8A188D01E23 /* Theme.swift */; };
+		D4E3DA9F1D7A1291E8260D0F /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6B8D69235CB6B9E73F26D8 /* Backend.swift */; };
+		F2F6628B37B090BF7DAE569A /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3C09BD6EE80FF2C824CEB401 /* Supabase */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00BDE2B135D4E082E3BA8732 /* AuthRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepo.swift; sourceTree = "<group>"; };
+		0609D0CEAC1E00DEC1BF351E /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		11D83290BA52B572B62793B1 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		1550530D0797A8A188D01E23 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		183CF77C402A3F3DFD27A514 /* Trivia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trivia.swift; sourceTree = "<group>"; };
+		313ADAB20940A1056DFE8120 /* Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extras.swift; sourceTree = "<group>"; };
+		4124BF62CB16B7D7B3C34FAC /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		41E153E6769B5987FB78A8FB /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		4BA3AB7E795160DC45424B6A /* TitleRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleRepo.swift; sourceTree = "<group>"; };
+		5451A3AF36AA861D43B498DB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		572D66A4BA41E4F55A4AD129 /* TitleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleModel.swift; sourceTree = "<group>"; };
+		591D8CC91AD7AEE1532EFDB1 /* Insights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Insights.swift; sourceTree = "<group>"; };
+		628B5F03A38A972F9577383A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		643B3EB0C4DD48970868D8F0 /* TTT.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TTT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F534E512DE4DA2ABC7952EF /* ProfileRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepo.swift; sourceTree = "<group>"; };
+		842BBF2D22DAA6428CAB50DA /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		88BB1216529660A3CDDD08EF /* SocialRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialRepo.swift; sourceTree = "<group>"; };
+		9194D9E3DC5DCFFBB035A5A1 /* TTTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TTTApp.swift; sourceTree = "<group>"; };
+		AE7DE75E7ECD5CA43727BC2A /* SocialViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialViews.swift; sourceTree = "<group>"; };
+		AF0F70C3FBADA599CB76FD5C /* TTT.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TTT.entitlements; sourceTree = "<group>"; };
+		D135CF56573CE6B18FE4DAE5 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		DC008D70533D480984EC9D44 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		DF2023E41AF4568D05DC3AFC /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F79C5D77F6248CF476A975C8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FE6B8D69235CB6B9E73F26D8 /* Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
+		FFD54600DC23B9A8C8500A0F /* TriviaJoinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriviaJoinView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C448000C62D5584DBAB3426A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2F6628B37B090BF7DAE569A /* Supabase in Frameworks */,
+				BB1869FCFCE7F12687496956 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3A1A010C5780527DAAB9896C /* TTT */ = {
+			isa = PBXGroup;
+			children = (
+				DF2023E41AF4568D05DC3AFC /* GoogleService-Info.plist */,
+				5451A3AF36AA861D43B498DB /* Info.plist */,
+				AF0F70C3FBADA599CB76FD5C /* TTT.entitlements */,
+				CBA55A8FB26C4EAA8BF59569 /* App */,
+				E3EEA11956B8216C09E5ECE6 /* Data */,
+				AC4236939F20AA5EE0725082 /* Resources */,
+				50F8DBADE1FEE3D5F691BA86 /* UI */,
+			);
+			path = TTT;
+			sourceTree = "<group>";
+		};
+		50F8DBADE1FEE3D5F691BA86 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				4124BF62CB16B7D7B3C34FAC /* AuthView.swift */,
+				0609D0CEAC1E00DEC1BF351E /* ExploreView.swift */,
+				11D83290BA52B572B62793B1 /* ProfileView.swift */,
+				DC008D70533D480984EC9D44 /* RootView.swift */,
+				AE7DE75E7ECD5CA43727BC2A /* SocialViews.swift */,
+				1550530D0797A8A188D01E23 /* Theme.swift */,
+				572D66A4BA41E4F55A4AD129 /* TitleModel.swift */,
+				842BBF2D22DAA6428CAB50DA /* TitleView.swift */,
+				FFD54600DC23B9A8C8500A0F /* TriviaJoinView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		A1F9BE83463C35B4CAD37380 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				41E153E6769B5987FB78A8FB /* Config.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A962A6B6EDDC7F735B44F5A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				643B3EB0C4DD48970868D8F0 /* TTT.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AC4236939F20AA5EE0725082 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F79C5D77F6248CF476A975C8 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C32831864F4EB7D07AA3DA10 = {
+			isa = PBXGroup;
+			children = (
+				A1F9BE83463C35B4CAD37380 /* Config */,
+				3A1A010C5780527DAAB9896C /* TTT */,
+				A962A6B6EDDC7F735B44F5A0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CBA55A8FB26C4EAA8BF59569 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D135CF56573CE6B18FE4DAE5 /* AppDelegate.swift */,
+				9194D9E3DC5DCFFBB035A5A1 /* TTTApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E3EEA11956B8216C09E5ECE6 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				00BDE2B135D4E082E3BA8732 /* AuthRepo.swift */,
+				FE6B8D69235CB6B9E73F26D8 /* Backend.swift */,
+				313ADAB20940A1056DFE8120 /* Extras.swift */,
+				591D8CC91AD7AEE1532EFDB1 /* Insights.swift */,
+				628B5F03A38A972F9577383A /* Models.swift */,
+				6F534E512DE4DA2ABC7952EF /* ProfileRepo.swift */,
+				88BB1216529660A3CDDD08EF /* SocialRepo.swift */,
+				4BA3AB7E795160DC45424B6A /* TitleRepo.swift */,
+				183CF77C402A3F3DFD27A514 /* Trivia.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10927E3931A7AF4861FC63ED /* TTT */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0676B2295CEE3066FC896C8 /* Build configuration list for PBXNativeTarget "TTT" */;
+			buildPhases = (
+				28009C7918BC31D24408B652 /* Sources */,
+				D2605655ED0F4F47D92DFB16 /* Resources */,
+				C448000C62D5584DBAB3426A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TTT;
+			packageProductDependencies = (
+				3C09BD6EE80FF2C824CEB401 /* Supabase */,
+				4854A1B76E2F2B39AFC18800 /* FirebaseMessaging */,
+			);
+			productName = TTT;
+			productReference = 643B3EB0C4DD48970868D8F0 /* TTT.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA3C6C0118075DD7D64FA1A6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					10927E3931A7AF4861FC63ED = {
+						DevelopmentTeam = "$(TTT_APPLE_TEAM_ID)";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1ED57ABF726C7AD61FC2347F /* Build configuration list for PBXProject "TTT" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C32831864F4EB7D07AA3DA10;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				64BB8677B1395154533ADA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				161B63B58E862961C0E9165D /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A962A6B6EDDC7F735B44F5A0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				10927E3931A7AF4861FC63ED /* TTT */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D2605655ED0F4F47D92DFB16 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FE5C336537B4057C5080B55 /* Assets.xcassets in Resources */,
+				8B82527B73B233A94DF0CC9D /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		28009C7918BC31D24408B652 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0D08865C77DDD928E84F050 /* AppDelegate.swift in Sources */,
+				BE587A8A0CAFFB0E9BAA4D55 /* AuthRepo.swift in Sources */,
+				70921CED5B1F4F173AC79E4F /* AuthView.swift in Sources */,
+				D4E3DA9F1D7A1291E8260D0F /* Backend.swift in Sources */,
+				5DF8FC2E6A74CEBDEC54F1BF /* ExploreView.swift in Sources */,
+				35358A72C885EEB6377A0704 /* Extras.swift in Sources */,
+				BAF14B6D254FA141C4BECD4F /* Insights.swift in Sources */,
+				0DA49770071228AABA45EAF7 /* Models.swift in Sources */,
+				365F7271D20B72576AF89D33 /* ProfileRepo.swift in Sources */,
+				AF41C60AEDAC7A689EBE2A8F /* ProfileView.swift in Sources */,
+				2DF633922CC30CF023D59215 /* RootView.swift in Sources */,
+				18A73C9ECA1B39D69E09D115 /* SocialRepo.swift in Sources */,
+				0AF9A4FECF7CD11005B90026 /* SocialViews.swift in Sources */,
+				1B9DEF45166EB40ACC039BDA /* TTTApp.swift in Sources */,
+				C28241F484A3385EDF321D81 /* Theme.swift in Sources */,
+				494BD8E1B3497927571A2B29 /* TitleModel.swift in Sources */,
+				879446F9B620221079848FBB /* TitleRepo.swift in Sources */,
+				0E7C60CD427B4BB8B0FE96A4 /* TitleView.swift in Sources */,
+				111FEB2D9221525353D11C4C /* Trivia.swift in Sources */,
+				AFC723DDC0E67400B666776D /* TriviaJoinView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		34372B313C06BE2C774DAF93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TTT/TTT.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(TTT_APPLE_TEAM_ID)";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = TTT/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = online.tvtime.app;
+				PRODUCT_NAME = TTT;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6663023F8E2D969EC45FF884 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 41E153E6769B5987FB78A8FB /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E9C383BE454A7E2C1B245CD9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 41E153E6769B5987FB78A8FB /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FCFC032349DD1268BD31F282 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TTT/TTT.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(TTT_APPLE_TEAM_ID)";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = TTT/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = online.tvtime.app;
+				PRODUCT_NAME = TTT;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1ED57ABF726C7AD61FC2347F /* Build configuration list for PBXProject "TTT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9C383BE454A7E2C1B245CD9 /* Debug */,
+				6663023F8E2D969EC45FF884 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A0676B2295CEE3066FC896C8 /* Build configuration list for PBXNativeTarget "TTT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FCFC032349DD1268BD31F282 /* Debug */,
+				34372B313C06BE2C774DAF93 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		161B63B58E862961C0E9165D /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.24.0;
+			};
+		};
+		64BB8677B1395154533ADA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3C09BD6EE80FF2C824CEB401 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 161B63B58E862961C0E9165D /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		4854A1B76E2F2B39AFC18800 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 64BB8677B1395154533ADA57 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CA3C6C0118075DD7D64FA1A6 /* Project object */;
+}
