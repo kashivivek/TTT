@@ -45,5 +45,10 @@ if [ -f "$KEEP" ]; then mkdir -p "$(dirname "$RESOLVED")"; cp "$KEEP" "$RESOLVED
 
 # Xcode Cloud refuses to resolve packages itself and fails if Package.resolved is missing a dependency,
 # so bring it up to date here (no-op when it already matches).
-xcodebuild -resolvePackageDependencies -project TTT.xcodeproj -scheme TTT | tail -5
+# Xcode Cloud turns automatic resolution off machine-wide; allow it for this one refresh.
+defaults write com.apple.dt.Xcode IDEPackageOnlyUseVersionsFromResolvedFile -bool NO
+defaults write com.apple.dt.Xcode IDEDisableAutomaticPackageResolution -bool NO
+xcodebuild -resolvePackageDependencies -project TTT.xcodeproj -scheme TTT -scmProvider system > "${TMPDIR:-/tmp}/ttt-resolve.log" 2>&1 \
+  || { tail -20 "${TMPDIR:-/tmp}/ttt-resolve.log"; echo "error: package resolution failed"; exit 1; }
+grep -q swift-issue-reporting "$RESOLVED" && echo "Package.resolved is up to date" || { echo "error: Package.resolved still missing swift-issue-reporting"; exit 1; }
 echo "Project generated (build ${CI_BUILD_NUMBER:-local})"
