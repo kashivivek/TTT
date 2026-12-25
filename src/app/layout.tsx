@@ -9,7 +9,9 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import NativeBridge from "@/components/NativeBridge";
 import FocusNavigation from "@/components/FocusNavigation";
 import TermsGate from "@/components/TermsGate";
+import GetAppBanner from "@/components/GetAppBanner";
 import { IS_APP_BUNDLE } from "@/lib/app-routes";
+import { APP_STORE_ID } from "@/lib/site";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tvtime.online";
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-9050370531125390";
@@ -35,7 +37,11 @@ export const metadata: Metadata = {
     images: ["/icons/icon-512.png"],
   },
   twitter: { card: "summary", title: "TV Time Tracker", description: DESCRIPTION },
-  other: { "google-adsense-account": ADSENSE_CLIENT },
+  other: {
+    "google-adsense-account": ADSENSE_CLIENT,
+    // iPhone Safari's Smart App Banner (Get / Open). Apple only shows it once the app is live in the user's store.
+    ...(IS_APP_BUNDLE ? {} : { "apple-itunes-app": `app-id=${APP_STORE_ID}` }),
+  },
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -70,6 +76,7 @@ export default function RootLayout({
           <NativeBridge />
           <FocusNavigation />
           <TermsGate />
+          {!IS_APP_BUNDLE && <GetAppBanner />}
           <div className="flex justify-center w-full min-h-screen">
             {/* Left Ad Banner */}
             <div className="hidden xl:block w-[160px] 2xl:w-[200px] flex-shrink-0 pt-24 sticky top-0 h-screen mx-4">
